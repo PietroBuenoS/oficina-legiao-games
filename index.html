@@ -54,6 +54,9 @@ nav button[aria-pressed=true]{color:#fff;background:linear-gradient(#0000,rgba(2
 #ceq h3{font-size:27px;margin:30px 0 12px}
 .pes{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--c1);border:1px solid var(--bd);border-radius:7px;padding:14px 16px;margin-bottom:10px;overflow-wrap:anywhere}
 .pes .ac .p{flex-basis:auto;font-size:15px;min-height:44px;padding-inline:18px}
+.bx{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--c1);border:1px solid var(--bd);border-radius:7px;padding:26px}
+.bx h2{font-size:34px}.bx p{max-width:58ch;margin:10px 0}.bx .p{min-height:56px;font-size:19px;padding-inline:26px;margin-top:8px}.bx svg{width:100%;max-width:300px;justify-self:center}
+@media(max-width:700px){.bx{grid-template-columns:1fr}.bx svg{display:none}}
 #imp{display:none}
 @media print{body{background:#fff!important;color:#000}body>*:not(#imp){display:none!important}#imp{display:block;padding:8mm;font-size:12pt}
 #imp .ih{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #000}#imp img{height:22mm}#imp .ih b{font:700 26pt var(--hd)}#imp h2{font-size:17pt;margin:6mm 0 3mm}
@@ -162,7 +165,7 @@ nav button{flex:1 1 auto;padding-inline:5px;font-size:17px;white-space:nowrap}na
 <g fill="#242428" stroke="#f7f7f8" stroke-width="3"><circle cx="164" cy="146" r="23"/><circle cx="276" cy="146" r="23"/><circle cx="164" cy="146" r="13"/><circle cx="276" cy="146" r="13"/></g>
 <g fill="#36363c" stroke="#b4b4bc" stroke-width="2"><circle cx="62" cy="200" r="7"/><circle cx="378" cy="200" r="7"/><path d="M58 196l8 8M374 196l8 8"/></g></svg>
 <div class="tit"><h1>Manutenção</h1><button id="nova" class="p" disabled>+ Nova entrada</button></div></header>
-<nav aria-label="Telas"><div class="w"><button data-tab="loja" aria-pressed="true">Na loja <span id="nl"></span></button><button data-tab="saiu" aria-pressed="false">Saídas</button><button data-tab="mes" aria-pressed="false">Resumo</button><button data-tab="conta" id="tconta" aria-pressed="false" hidden>Conta <span id="np"></span></button></div></nav>
+<nav aria-label="Telas"><div class="w"><button data-tab="loja" aria-pressed="true">Na loja <span id="nl"></span></button><button data-tab="saiu" aria-pressed="false">Saídas</button><button data-tab="mes" aria-pressed="false">Resumo</button><button data-tab="baixar" id="tbaixar" aria-pressed="false" hidden>Baixar</button><button data-tab="conta" id="tconta" aria-pressed="false" hidden>Conta <span id="np"></span></button></div></nav>
 <div id="aviso" role="status" hidden><div class="w"></div></div>
 <section id="login" hidden>
 <form id="flog" class="cx" novalidate><div class="abas" role="group" aria-label="Entrar ou criar conta"><button type="button" data-m="entrar" aria-pressed="true">Entrar</button><button type="button" data-m="criar" aria-pressed="false">Criar conta</button></div>
@@ -190,6 +193,13 @@ nav button{flex:1 1 auto;padding-inline:5px;font-size:17px;white-space:nowrap}na
 <h3>Entradas e saídas do mês</h3><div id="mmov"></div>
 <button id="mbaixar" style="margin-top:18px" hidden>Baixar planilha com tudo</button>
 </section>
+<section id="vbaixar" hidden><div class="bx"><div><h2>Baixar para Windows</h2>
+<p>Instale a Manutenção Legião Games no computador. Ela ganha um ícone, abre em janela própria e está sempre na versão mais nova.</p>
+<button class="p" id="binst" hidden>Instalar no Windows</button>
+<div id="bman"><p><b>Pelo Edge:</b> clique nos três pontinhos, depois em <b>Aplicativos</b> e em <b>Instalar este site como um aplicativo</b>.</p>
+<p><b>Pelo Chrome:</b> clique nos três pontinhos, depois em <b>Transmitir, salvar e compartilhar</b> e em <b>Instalar página como app</b>.</p>
+<p class="mu">Em outro navegador, abra este site pelo Edge, que já vem no Windows. Se o programa já estiver instalado, procure por Manutenção no menu Iniciar.</p></div></div>
+<svg viewBox="0 0 300 220" aria-hidden="true" fill="none" stroke-linejoin="round"><rect x="14" y="14" width="272" height="164" rx="9" fill="#0a0a0b" stroke="#f7f7f8" stroke-width="4"/><path d="M14 23a9 9 0 019-9h254a9 9 0 019 9v17H14z" fill="#d50f1c"/><path d="M30 58h72v34H30zM114 58h72v34h-72zM198 58h72v34h-72z" fill="#242428"/><path d="M30 58h72v7H30zM114 58h72v7h-72zM198 58h72v7h-72z" fill="#d50f1c"/><path d="M150 100v44m-20-19l20 20 20-20M118 160h64" stroke="#f7f7f8" stroke-width="8" stroke-linecap="round"/><path d="M128 178h44l6 26h-56z" fill="#36363c"/><path d="M98 206h104" stroke="#f7f7f8" stroke-width="5" stroke-linecap="round"/></svg></div></section>
 <section id="vconta" hidden><div class="big"><div><h2 id="cnome"></h2><p class="mu" id="cmail"></p><button id="sair">Sair da conta</button></div>
 <form id="fsen" novalidate><h2>Trocar senha</h2><label>Senha nova<input id="c-senha" type="password" autocomplete="new-password"></label><p class="er" id="csr" role="alert"></p><button>Salvar senha nova</button></form></div>
 <div id="cmsg" hidden><h3>Mensagens prontas</h3><p class="mu" style="margin:0 0 12px">Mude o texto como quiser. Estas palavras são trocadas sozinhas pelos dados da ficha: {cliente}, {produto}, {entrada}, {valor} e {prazo}.</p><form id="fmod" novalidate><div id="lmod"></div><p class="er" id="modr" role="alert"></p><div class="ac"><button type="button" id="mmais">+ Nova mensagem</button><button class="p" id="msalva">Salvar mensagens</button></div></form></div>
@@ -283,8 +293,8 @@ function pinta(){
   const na=itens.filter(x=>!x.saida);
   $('nl').textContent=pronto?na.length:'';$('nova').disabled=!pronto;
   $('aviso').hidden=!erro;$('aviso').firstChild.textContent=erro;
-  $('vlista').hidden=tab==='mes'||tab==='conta';$('vmes').hidden=tab!=='mes';
-  $('vconta').hidden=tab!=='conta';if(tab==='conta')return;
+  $('vlista').hidden=tab!=='loja'&&tab!=='saiu';$('vmes').hidden=tab!=='mes';
+  $('vconta').hidden=tab!=='conta';$('vbaixar').hidden=tab!=='baixar';if(tab==='conta'||tab==='baixar')return;
   if(tab==='mes')return pintaMes();
   const F=tab==='loja'?[['todos','Todos',na.length],...Object.keys(ST).map(k=>[k,ST[k],na.filter(x=>x.st===k).length]),['atraso','Atrasados',na.filter(atraso).length]]
     :[['todos','Todas',itens.length-na.length],['pagar','Falta pagar',itens.filter(deve).length],['gar','Na garantia',itens.filter(naGar).length]];
@@ -403,8 +413,15 @@ function pintaConta(){
   $('clista').innerHTML=contas.length>1?contas.filter(c=>!c.dono).sort((a,b)=>O[a.situacao]-O[b.situacao]||a.nome.localeCompare(b.nome)).map(c=>`<div class="pes"><div><b>${esc(c.nome)}</b><br><span class="mu">${esc(c.email)}</span><br><span class="${c.situacao==='pendente'?'al':'mu'}">${R[c.situacao]||''}</span></div><div class="ac">${c.situacao!=='ativo'?`<button class="p" data-c="${esc(c.id)}" data-v="ativo">Liberar</button>`:''}${c.situacao!=='bloqueado'?`<button data-c="${esc(c.id)}" data-v="bloqueado">${c.situacao==='pendente'?'Recusar':'Bloquear'}</button>`:''}</div></div>`).join(''):'<p class="mu">Só você tem conta por enquanto. Quando um funcionário criar a dele na tela de entrada, ela aparece aqui para você liberar.</p>'}
 const linha=m=>{const d=document.createElement('div');d.className='mod';d.innerHTML='<label>Nome<input class="mn" maxlength="30"></label><label>Texto<textarea class="f mx" maxlength="1500" style="min-height:150px"></textarea></label><button type="button" class="md">Tirar esta mensagem</button>';d.querySelector('.mn').value=m.nome;d.querySelector('.mx').value=m.txt;return d};
 const pintaMod=()=>$('lmod').replaceChildren(...modelos.map(linha));
+// Aba Baixar: só no Windows e só quando ainda não está aberto como programa
+const noWin=/Windows NT/.test(navigator.userAgent),comoApp=()=>matchMedia('(display-mode: standalone)').matches;
+let convite=null;
+function pintaBaixar(){$('tbaixar').hidden=!noWin||comoApp();$('binst').hidden=!convite;$('bman').hidden=!!convite}
+if(noWin){addEventListener('beforeinstallprompt',e=>{e.preventDefault();convite=e;pintaBaixar()});
+  addEventListener('appinstalled',()=>{convite=null;pintaBaixar();toast('Instalado! Procure por Manutenção no menu Iniciar.')});
+  $('binst').onclick=async()=>{const c=convite;if(!c)return;convite=null;try{c.prompt();await c.userChoice}catch(e){}pintaBaixar()}}
 async function nuvem(){
-  naNuvem=true;
+  naNuvem=true;pintaBaixar();
   let modo='entrar',quem=null,canal=null,vez=0,trocando=false;
   const tela=(q,t)=>{document.body.classList.add('fora');$('login').hidden=false;$('flog').hidden=q!=='login';$('fesp').hidden=q!=='espera';$(q==='espera'?'esr':'ler').textContent=t||''};
   function troca(m){modo=m;const c=m==='criar';document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));

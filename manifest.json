@@ -8,9 +8,15 @@
  "theme_color": "#0a0a0b",
  "icons": [
   {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
    "src": "icone.png",
    "sizes": "512x512",
    "type": "image/png"
   }
- ]
+ ],
+ "id": "legiao-manutencao"
 }
