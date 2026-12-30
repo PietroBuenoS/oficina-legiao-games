@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legião Games Arena</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--card:#141418;--tx:#f5f5f7;--mu:#a3a3b0;--bd:#2a2a32;--ac:#e11d2e;--ok:#22c55e;--wr:#fbbf24;--er:#ff6b6b;--in:#1f1f26;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1100px;margin-inline:auto;padding:12px}
+h1{font-size:19px;margin:4px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:600;background:var(--in);padding:4px 10px;border-radius:99px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.tabs button{flex:0 0 auto;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 14px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:12px}
+.card.run{border-color:var(--ok)}.card.pau{border-color:var(--wr)}.card.over{border-color:var(--er)}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hd b{font-size:17px}.bd{font-size:12px;font-weight:700;color:var(--mu)}
+.run .bd{color:var(--ok)}.pau .bd{color:var(--wr)}.over .bd{color:var(--er)}
+.big{font:700 34px/1.1 ui-monospace,Menlo,Consolas,monospace;text-align:center;padding:8px 0}
+.big.low{color:var(--er)}.big.mu{color:var(--mu);font:600 20px system-ui}
+.sub{text-align:center;color:var(--mu);font-size:12px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+button.b{flex:1 1 auto;border:0;border-radius:9px;padding:10px 8px;font-weight:700;font-size:14px;cursor:pointer;background:var(--in);color:var(--tx);min-width:56px}
+button.b.p{background:var(--ac);color:#fff}button.b.g{background:#f5f5f7;color:#16161a;box-shadow:0 4px 14px -8px rgba(255,255,255,.45)}button.b.r{background:var(--er);color:#fff}button.b.w{background:var(--wr);color:#2b1a00}
+.cu{display:flex;gap:6px;align-items:center;margin-top:8px}
+.cu input{width:100%;min-width:0;border:1px solid var(--bd);background:var(--in);color:var(--tx);border-radius:9px;padding:9px;font-size:15px;text-align:center}
+.cu span{color:var(--mu);font-size:13px}
+.list{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.li{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--bd)}
+.li:last-child{border:0}.li small{color:var(--mu)}
+.em{padding:24px;text-align:center;color:var(--mu)}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.tot .card{text-align:center}.tot .big{font-size:30px}.tot small{color:var(--mu)}
+.tot .card.all{border-color:var(--ac)}
+.lb{display:block;font-weight:700;font-size:13px;margin:0 0 5px}
+.fi{width:100%;min-width:0;border:1px solid var(--bd);background:var(--in);color:var(--tx);border-radius:9px;padding:11px;font-size:16px}
+.pr{font:700 34px/1.1 system-ui,sans-serif;margin:2px 0 12px}
+.er2{color:var(--er);font-weight:600;min-height:1.3em;margin-top:8px}
+
+html{background:radial-gradient(900px 340px at 50% -120px,rgba(225,29,46,.30),transparent 70%),var(--bg);min-height:100%}
+body{background:transparent}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px 15px;margin:2px 0 14px;border-radius:16px;background:linear-gradient(120deg,#1d0509 0%,#0e0e11 55%,#17171c 100%);border:1px solid #3b0f15;box-shadow:0 10px 30px -14px rgba(225,29,46,.6);position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--ac),#ff5a64 45%,transparent)}
+.logo{height:50px;width:auto;flex:none;background:#fff;border-radius:10px;padding:3px 8px}
+.ttl{flex:1 1 180px;min-width:0}
+h1{margin:0;display:block;font:italic 700 clamp(21px,5.6vw,32px)/1.05 "Rajdhani","Arial Narrow",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+h1 em{font-style:italic;color:var(--ac);text-shadow:0 0 18px rgba(225,29,46,.6)}
+.by{margin-top:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.by b{color:var(--tx);font-weight:700}
+.top .chip{margin-left:auto}
+.chip{background:rgba(225,29,46,.14);color:#ff9aa2;border:1px solid rgba(225,29,46,.38)}
+.tabs button{font-family:"Rajdhani",system-ui,sans-serif;font-size:16px;letter-spacing:.03em;transition:border-color .15s,box-shadow .15s}
+.tabs button:hover{border-color:var(--ac)}
+.tabs button.on{background:linear-gradient(180deg,#f03040,#c8101f);border-color:#ff4757;box-shadow:0 0 16px -2px rgba(225,29,46,.7)}
+.card{background:linear-gradient(180deg,#18181d,#111115)}
+.card.over{box-shadow:0 0 0 1px var(--er),0 0 22px -4px rgba(255,107,107,.5)}
+.hd b{font-family:"Rajdhani",system-ui,sans-serif;font-size:20px;letter-spacing:.04em}
+button.b.p{background:linear-gradient(180deg,#f03040,#c8101f);box-shadow:0 4px 14px -6px rgba(225,29,46,.8)}
+.fi:focus,.cu input:focus{border-color:var(--ac);outline:0;box-shadow:0 0 0 3px rgba(225,29,46,.25)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+::selection{background:var(--ac);color:#fff}
+@media (max-width:420px){.logo{height:42px}.top{padding:10px 12px 14px}}
+
+.card.warn{border-color:var(--wr);animation:pisca 1.4s ease-in-out infinite}
+.warn .bd{color:var(--wr)}
+@keyframes pisca{50%{box-shadow:0 0 22px -2px rgba(251,191,36,.65)}}
+#avisos{display:grid;gap:8px;margin:0 0 12px}#avisos:empty{display:none}
+.avi{display:block;width:100%;padding:12px 14px;border-radius:12px;border:1px solid #7a5a00;background:rgba(251,191,36,.14);color:#fde68a;font:700 15px system-ui,sans-serif;text-align:left;cursor:pointer}
+.avi.fim{background:rgba(255,107,107,.14);border-color:#7a1f1f;color:#ffb3b3}
+@media (prefers-reduced-motion:reduce){.card.warn{animation:none}}
+#main.vert .tabs{flex-direction:column;overflow:visible;gap:6px}
+#main.vert .tabs button{width:100%;text-align:left;padding:11px 14px}
+.ml{display:grid;gap:8px}
+.mr{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;border:2px solid var(--bd);border-radius:14px;background:linear-gradient(180deg,#18181d,#111115);color:var(--tx);cursor:pointer;font:inherit;text-align:left}
+.mr:hover{border-color:var(--ac)}
+.mr .mn{flex:1;font:700 21px "Rajdhani",system-ui,sans-serif;letter-spacing:.04em}
+.mr .ms{font-size:13px;font-weight:700;color:var(--mu)}
+.mr .mt{font:700 19px ui-monospace,Menlo,Consolas,monospace;min-width:84px;text-align:right}
+.mr .arr{color:var(--mu);font-size:22px;line-height:1}
+.mr.run{border-color:var(--ok)}.mr.run .ms{color:var(--ok)}
+.mr.pau{border-color:var(--wr)}.mr.pau .ms{color:var(--wr)}
+.mr.over{border-color:var(--er)}.mr.over .ms{color:var(--er)}
+.mr.warn{border-color:var(--wr);animation:pisca 1.4s ease-in-out infinite}.mr.warn .ms{color:var(--wr)}
+@media (prefers-reduced-motion:reduce){.mr.warn{animation:none}}
+html{min-height:0;background:#0a0a0b}#rede{background:#fbbf24;color:#241900;font-weight:700;border-radius:10px;padding:10px 14px;margin:0 0 12px}[hidden]{display:none!important}textarea.fi{min-height:110px;resize:vertical;font:14px/1.4 ui-monospace,monospace}
+</style></head><body>
+<header class="top"><img class="logo" alt="Legião Games" src="data:image/jpeg;base64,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"><div class="ttl"><h1>Legião <em>Games</em> <span id="ln"></span></h1><div class="by">Arena · by: <b>Pietro Carli</b></div></div><span class="chip" id="hdr"></span></header>
+<div id="rede" role="status" hidden></div>
+<div id="avisos"></div>
+<div class="tabs" id="tabs"></div>
+<div id="main"></div>
+<script>
+let S,tab='pc',hs='pc',hf='all',clr=false,sel=null,pk='refri',pf={n:'',g:'',p:''},pe='',clr2=false,pst='pago',cp='geral',nc=false,nf={n:'',v:''},dc=false,xf={n:'',c:'',v:''},xe='',xd=null,cf=null,tv='dia',fc=false,sm=null,qs='',qc=null,qo=false,qn={n:'',v:''},qr='',qk={g:'',p:''},qe='',qd=false,qp=null,qm='',qdv=false,qv='',qsel=null,qdc=false,qcl=false,sp='8,50',im=false,it='',ir='';const rs=v=>v.toFixed(2).replace('.',','),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),PR={refri:['Refri 500ml',6],monster:['Monster',12],agua:['Água',3],salg:['Salgado',8.5],insc:['Inscrição',null],geral:['Geral',null]};const hm=ts=>new Date(ts).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+// ---- Loja, banco e sincronização ----
+const LOJAS={lins:{nome:'Lins',pc:7,ps:4},penapolis:{nome:'Penápolis',pc:2,ps:3}};
+const loja=new URLSearchParams(location.search).get('l'),L=LOJAS[loja];
+let pai=null;try{pai=parent!==window&&parent.ARENA}catch(e){}
+if(!pai||!L)location.replace('./');
+const sb=pai&&pai.sb,PK='arena_pend_'+loja;
+const num=v=>isFinite(+v)&&v!==null&&v!==''?+v:0,nul=v=>v==null||!isFinite(+v)?null:+v,txt=(v,n=80)=>String(v??'').slice(0,n),sid=v=>String(v??'').replace(/[^\w.\-]/g,'').slice(0,60);
+// Deixa cada registro num formato fixo e seguro, venha do banco, da tela ou do site antigo
+const N={
+ st:o=>({id:sid(o.id),m:['timed','free'].includes(o.m)?o.m:'idle',tot:num(o.tot),el:num(o._o?o._o.el:o.el),run:nul(o._o?o._o.run:o.run),start:nul(o.start)}),
+ hist:o=>({t:o.t==='ps'?'ps':'pc',name:/^(PC|Play) \d{1,2}$/.test(o.name)?o.name:'',m:o.m==='free'?'free':'timed',start:num(o.start),end:num(o.end),ms:num(o.ms),real:nul(o.real)}),
+ pd:o=>({id:num(o.id),n:txt(o.n),p:txt(o.p,120),v:num(o.v),t:num(o.t),...(o.k==='insc'?{k:'insc',pago:!!o.pago,c:sid(o.c)||'geral',pagoEm:nul(o.pagoEm)}:o.fechada?{fechada:true,fe:num(o.fe)}:{})}),
+ cps:o=>({id:sid(o.id),n:txt(o.n),v:nul(o.v)}),
+ prods:o=>({id:sid(o.id),n:txt(o.n),c:txt(o.c,40),v:num(o.v)}),
+ dias:o=>({id:num(o.id),ini:nul(o.ini),fim:num(o.fim),pc:num(o.pc),ps:num(o.ps),sess:num(o.sess),ped:num(o.ped),insc:num(o.insc),rec:num(o.rec),arec:num(o.arec)}),
+ cli:o=>({id:sid(o.id),n:txt(o.n)}),
+ mov:o=>({id:num(o.id),c:sid(o.c),t:num(o.t),tipo:o.tipo==='rec'?'rec':'cmp',desc:txt(o.desc,120),v:num(o.v),...(o.tipo==='rec'?{}:{cr:nul(o.cr),rest:num(o.rest),fp:['debito','credito','pix','dinheiro'].includes(o.fp)?o.fp:''})}),
+ cfg:o=>({fech:num(o.fech)})};
+const chave={hist:o=>o.end+'-'+o.name.replace(' ','')},ch=(t,o)=>t+'|'+(t==='cfg'?'geral':chave[t]?chave[t](o):o.id);
+const maqs=()=>['pc','ps'].flatMap(t=>Array.from({length:L[t]},(_,i)=>({id:t+(i+1),t,n:i+1,m:'idle',tot:0,el:0,run:null,start:null,over:false})));
+function vazio(){const m=new Map();for(const s of maqs())m.set('st|'+s.id,JSON.stringify(N.st(s)));m.set('cfg|geral',JSON.stringify({fech:0}));return m}
+let base=vazio(),pend=new Map(),pronto=false;
+function plano(){const m=new Map(),p=(t,o)=>{const x=N[t](o);m.set(ch(t,x),JSON.stringify(x))};
+ S.st.forEach(o=>p('st',o));S.hist.forEach(o=>p('hist',o));S.pd.forEach(o=>p('pd',o));S.cps.forEach(o=>p('cps',o));S.prods.forEach(o=>p('prods',o));S.dias.forEach(o=>p('dias',o));
+ S.cli.forEach(c=>{p('cli',c);c.mov.forEach(o=>p('mov',{...o,c:c.id}))});p('cfg',S);return m}
+function monta(){const v=S,g={st:[],hist:[],pd:[],cps:[],prods:[],dias:[],cli:[],mov:[]};S={fech:0};
+ for(const[k,j]of base){const t=k.slice(0,k.indexOf('|')),o=JSON.parse(j);if(t==='cfg')S.fech=o.fech;else g[t].push(o)}
+ const M=Object.fromEntries(g.st.map(o=>[o.id,o]));
+ S.st=maqs().map(s=>{const o={...s,...M[s.id]},a=v&&v.st.find(x=>x.id===s.id);o.warned=!!(a&&a.warned&&a.start===o.start&&a.tot===o.tot);return o});
+ S.hist=g.hist;S.pd=g.pd.sort((a,b)=>b.t-a.t||b.id-a.id);S.cps=g.cps.sort((a,b)=>a.id<b.id?-1:1);S.prods=g.prods;S.dias=g.dias.sort((a,b)=>b.id-a.id);
+ const C=Object.fromEntries(g.cli.map(c=>[c.id,c]));g.cli.forEach(c=>c.mov=[]);g.mov.sort((a,b)=>a.t-b.t||a.id-b.id).forEach(({c,...m})=>{if(C[c])C[c].mov.push(m)});S.cli=g.cli;acaba()}
+// Cada mudança vira só as linhas que mudaram. Fica guardada no aparelho até o banco confirmar.
+function save(){if(!pronto)return;const n=plano();let mud=false;
+ for(const[k,j]of n)if(base.get(k)!==j){pend.set(k,j);mud=true}
+ for(const k of base.keys())if(!n.has(k)&&!k.startsWith('st|')){pend.set(k,null);mud=true}
+ for(const[k,j]of base)if(k.startsWith('st|')&&!n.has(k))n.set(k,j);
+ base=n;if(mud){guarda();envia()}}
+function guarda(){try{pend.size?localStorage.setItem(PK,JSON.stringify([...pend])):localStorage.removeItem(PK)}catch(e){}}
+let enviando=false,tentar=null;
+function rede(t){const e=document.getElementById('rede');e.textContent=t;e.hidden=!t}
+async function envia(){if(enviando||!pend.size)return;enviando=true;clearTimeout(tentar);
+ try{while(pend.size){const lote=[...pend].slice(0,300),up=[],del={};
+   for(const[k,j]of lote){const i=k.indexOf('|'),tipo=k.slice(0,i),id=k.slice(i+1);if(j===null)(del[tipo]=del[tipo]||[]).push(id);else up.push({loja,tipo,id,dados:JSON.parse(j),atualizado:new Date().toISOString()})}
+   if(up.length){const{error}=await sb.from('arena').upsert(up);if(error)throw error}
+   for(const t in del)for(let i=0;i<del[t].length;i+=80){const{error}=await sb.from('arena').delete().eq('loja',loja).eq('tipo',t).in('id',del[t].slice(i,i+80));if(error)throw error}
+   for(const[k,j]of lote)if(pend.get(k)===j)pend.delete(k);guarda()}
+  rede('')}
+ catch(e){rede('Sem conexão com o banco. O que você fez está guardado neste aparelho e vai ser salvo quando a internet voltar.');tentar=setTimeout(envia,5000)}
+ enviando=false}
+let mudou=null;
+function chegou(){clearTimeout(mudou);mudou=setTimeout(()=>{monta();calma()},80)}
+function remoto(t,id,o){const k=t+'|'+id;if(!N[t]||pend.has(k))return;
+ if(!o){if(t==='st'||t==='cfg'){const p=vazio().get(k);if(p&&base.get(k)!==p){base.set(k,p);chegou()}}else if(base.delete(k))chegou();return}
+ const j=JSON.stringify(N[t](o));if(base.get(k)!==j){base.set(k,j);chegou()}}
+let ultima=0,vez=0;
+async function puxa(){const v=++vez,R=[];
+ try{for(let i=0;;i+=1000){const{data,error}=await sb.from('arena').select('tipo,id,dados').eq('loja',loja).order('tipo').order('id').range(i,i+999);if(error)throw error;R.push(...data);if(data.length<1000)break}}
+ catch(e){if(v===vez){rede(pronto?'Sem conexão com o banco. A tela pode estar desatualizada.':'Não consegui abrir os dados da loja. Tentando de novo…');setTimeout(()=>v===vez&&puxa(),5000)}return}
+ if(v!==vez)return;const b=vazio();for(const r of R)if(N[r.tipo])b.set(r.tipo+'|'+r.id,JSON.stringify(N[r.tipo](r.dados)));
+ for(const[k,j]of pend)if(j===null)b.delete(k);else b.set(k,j);
+ base=b;ultima=Date.now();pronto=true;if(!pend.size)rede('');monta();calma();envia()}
+// Redesenha sem tirar o cursor nem apagar o que a pessoa está digitando
+function calma(){const a=document.activeElement,id=a&&a.id,X={};document.querySelectorAll('#main input[id^="h-"],#main input[id^="m-"]').forEach(i=>X[i.id]=i.value);let p=null;try{p=a.selectionStart}catch(e){}
+ render();for(const i in X){const e=document.getElementById(i);if(e)e.value=X[i]}
+ if(id){const e=document.getElementById(id);if(e&&e!==document.activeElement&&e.tagName==='INPUT'){e.focus({preventScroll:true});try{e.setSelectionRange(p,p)}catch(x){}}}}
+const avisou=new Set(),novo=(q,s)=>{const k=q+s.id+s.start+s.tot;if(avisou.has(k))return false;avisou.add(k);return true};
+// Tempo esgotado é calculado em cada aparelho, a partir da hora em que a máquina começou
+function acaba(){let m=false;for(const s of S.st)if(s.m==='timed'&&s.run&&used(s)>=s.tot){s._o={el:s.el,run:s.run};s.endAt=s.run+s.tot-s.el;s.el=s.tot;s.run=null;s.over=true;m=true;if(novo('f',s)&&Date.now()-s.endAt<60000)beep()}return m}
+function traz(t){let d;try{d=JSON.parse(t)}catch(e){return 'Este texto não é dos dados do site antigo. Copie de novo pelo botão.'}
+ if(!d||d.legiao!==1||!d.S||!Array.isArray(d.S.hist))return 'Este texto não é dos dados do site antigo. Copie de novo pelo botão.';
+ if(d.loja!==loja)return 'Estes dados são da loja '+(LOJAS[d.loja]?LOJAS[d.loja].nome:'?')+'. Abra essa loja antes de colar.';
+ const tem=plano(),so=(t,l)=>(Array.isArray(l)?l:[]).filter(o=>o&&!tem.has(ch(t,N[t](o)))),A={hist:so('hist',d.S.hist).filter(o=>N.hist(o).name),pd:so('pd',d.S.pd),cps:so('cps',d.S.cps),prods:so('prods',d.S.prods),dias:so('dias',d.S.dias),cli:so('cli',d.S.cli)};
+ let q=0;for(const k in A){q+=A[k].length;S[k]=S[k].concat(k==='cli'?A[k].map(c=>({...N.cli(c),mov:(Array.isArray(c.mov)?c.mov:[]).map(m=>{const{c:_,...r}=N.mov(m);return r})})):A[k].map(N[k]))}
+ S.fech=Math.max(S.fech,num(d.S.fech));save();monta();return q?'✓ '+q+' registros trazidos do site antigo.':'Tudo isso já estava aqui. Nada foi repetido.'}
+const nm=s=>(s.t==='pc'?'PC ':'Play ')+s.n;
+const used=s=>s.el+(s.run?Date.now()-s.run:0);
+const p2=n=>String(n).padStart(2,'0');
+function fmt(ms){const t=Math.floor(ms/1000);return p2(Math.floor(t/3600))+':'+p2(Math.floor(t%3600/60))+':'+p2(t%60)}
+function fh(ms){const m=Math.round(ms/60000);return Math.floor(m/60)+'h '+p2(m%60)+'min'}
+const dt=ts=>new Date(ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+let AC,WL=null,wlT=0;
+function unlock(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+document.addEventListener('click',unlock);document.addEventListener('touchstart',unlock,{passive:true});
+function tone(f,t0,d){try{unlock();const T=AC.currentTime+t0,o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(.4,T+.02);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.start(T);o.stop(T+d+.05)}catch(e){}}
+function beep(){[0,.5,1].forEach(t=>tone(880,t,.35));try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400])}catch(e){}}
+function beepWarn(){tone(660,0,.3);tone(660,.4,.3);try{navigator.vibrate&&navigator.vibrate([250,150,250])}catch(e){}}
+async function wake(){try{if(!navigator.wakeLock||Date.now()-wlT<15000)return;const run=S.st.some(s=>s.run);if(run&&!WL){wlT=Date.now();WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}else if(!run&&WL){await WL.release();WL=null}}catch(e){WL=null}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){wlT=0;try{wake()}catch(e){}}});
+function avisos(){const el=document.getElementById('avisos');if(!el)return;const A=S.st.filter(s=>s.m==='timed'&&(s.over||(s.warned&&s.run)));
+el.innerHTML=A.map(s=>{const mn=Math.ceil(Math.max(0,s.tot-used(s))/60000);return `<button class="avi ${s.over?'fim':''}" data-a="open" data-id="${s.id}">${s.over?'⛔ '+nm(s)+' · tempo esgotado':'⏰ '+nm(s)+' · faltam '+mn+' min'}</button>`}).join('')}
+function card(s){const idle=s.m==='idle',run=!!s.run;
+const c=(idle?'':s.over?'over':run?'run':'pau')+(!idle&&!s.over&&s.warned?' warn':'');
+const st=idle?'Disponível':s.over?'Tempo esgotado':s.warned&&run?'⏰ Acabando':run?'Em uso':'Pausado';
+let h=`<div class="card ${c}"><div class="hd"><b>${nm(s)}</b><span class="bd">${st}</span></div>`;
+if(idle){h+=`<div class="big mu">Livre para uso</div><div class="row">`;
+for(const[l,m]of[['30min',30],['1h',60],['2h',120],['3h',180],['4h',240]])h+=`<button class="b p" data-a="start" data-id="${s.id}" data-ms="${m*60000}">${l}</button>`;
+h+=`<button class="b g" data-a="start" data-id="${s.id}" data-ms="0">Hora livre</button></div>
+<div class="cu"><input type="number" min="0" inputmode="numeric" placeholder="0" id="h-${s.id}"><span>h</span><input type="number" min="0" max="59" inputmode="numeric" placeholder="0" id="m-${s.id}"><span>min</span><button class="b w" style="flex:0 0 auto" data-a="custom" data-id="${s.id}">Iniciar</button></div>`}
+else{h+=`<div class="big" id="t-${s.id}">00:00:00</div><div class="sub">${s.m==='timed'?'Contratado: '+fh(s.tot)+' · termina às <b id="e-'+s.id+'"></b>':'Hora livre · início '+dt(s.start).slice(-5)+' · contando'}</div><div class="row">
+<button class="b ${run?'w':'g'}" data-a="toggle" data-id="${s.id}">${run?'⏸ Pausar':'▶ Continuar'}</button>`;
+if(s.m==='timed')h+=`<button class="b" data-a="add" data-id="${s.id}" data-ms="1800000">+30min</button><button class="b" data-a="add" data-id="${s.id}" data-ms="3600000">+1h</button>`;
+h+=`<button class="b r" data-a="stop" data-id="${s.id}">⏹ Encerrar</button></div>`}
+return h+'</div>'}
+const hl=t=>S.hist.filter(x=>x.t===t&&(hf==='all'||x.name===hf));function hlist(t){const l=hl(t).sort((a,b)=>b.end-a.end);
+return l.length?`<div class="list">`+l.map(x=>`<div class="li"${sel?` data-a="pick" data-v="${x.end}" style="cursor:pointer;align-items:center"`:''}>${sel?`<span style="font-size:20px">${sel.includes(x.end)?'☑️':'⬜'}</span>`:''}<div style="flex:1"><b>${x.name}</b> <small>· ${x.m==='free'?'hora livre':'tempo fixo'}</small><br><small>${dt(x.start)} · acabou às ${dt(x.end).slice(-5)}</small></div><div style="text-align:right"><b>${fh(x.ms)}</b>${x.real!=null&&Math.abs(x.real-x.ms)>60000?`<br><small>saiu com ${fh(x.real)}</small>`:''}</div></div>`).join('')+'</div>':'<div class="em">Nenhuma sessão registrada ainda.</div>'}
+function sumT(t){return S.hist.filter(x=>x.t===t).reduce((a,x)=>a+x.ms,0)}
+function pedHtml(){const g=pk==='geral',I=pk==='insc',L=I?S.pd.filter(p=>p.k==='insc'&&(p.c||'geral')===cp&&(p.pago?'pago':'nao')===pst):S.pd.filter(p=>p.k!=='insc'),tot=L.reduce((a,p)=>a+p.v,0);
+let h=`<div class="card"><label class="lb" for="pn">Nome da pessoa</label><div style="display:flex;gap:8px"><input class="fi" id="pn" type="text" autocomplete="off" maxlength="40" placeholder="Ex.: Fulano" style="flex:1" value="${esc(pf.n)}"><button class="b p" style="flex:0 0 auto;padding:0 16px;font-size:16px;white-space:nowrap" data-a="pedir">${I?(pst==='pago'?'Anotar · pago':'Anotar · não pago'):'Anotar'}</button></div><div class="er2" role="alert">${nc?'':esc(pe)}</div></div>${I?'':`<div class="tabs" style="margin-top:10px">${Object.keys(PR).filter(k=>k!=='insc').map(k=>`<button class="${pk===k?'on':''}" data-a="pk" data-v="${k}">${PR[k][0]}${PR[k][1]!=null?' · R$ '+rs(PR[k][1]):''}</button>`).join('')}</div>`}`;
+if(pk==='insc')h+=`<div class="tabs" style="margin:10px 0 10px">${[{id:'geral',n:'Geral'}].concat(S.cps).map(c=>`<button class="${cp===c.id&&!nc?'on':''}" data-a="cp" data-v="${c.id}">${esc(c.n)}</button>`).join('')}<button data-a="cnew" style="border-style:dashed">+ Novo campeonato</button></div>${nc?`<div class="card" style="border-color:var(--ac)"><div style="display:grid;grid-template-columns:1fr 110px;gap:8px;margin-bottom:10px"><div><label class="lb" for="cn">Nome do campeonato</label><input class="fi" id="cn" type="text" autocomplete="off" maxlength="40" placeholder="Ex.: Free Fire" value="${esc(nf.n)}"></div><div><label class="lb" for="cv">Valor (opcional)</label><input class="fi" id="cv" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(nf.v)}"></div></div><div style="display:flex;gap:8px"><button class="b p" style="flex:1;padding:12px" data-a="ccreate">Criar campeonato</button><button class="b" data-a="ccancel">Cancelar</button></div><div class="er2" role="alert">${esc(pe)}</div></div>`:''}`;
+h+=`<div class="card">`;
+if(pk==='insc')h+=`<div class="tabs" style="margin:0 0 10px">${[['pago','✅ Pago'],['nao','⏳ Não pago']].map(([k,l])=>`<button class="${pst===k?'on':''}" data-a="pst" data-v="${k}">${l} (${S.pd.filter(p=>p.k==='insc'&&(p.c||'geral')===cp&&(p.pago?'pago':'nao')===k).length})</button>`).join('')}</div>`;
+if(pk==='insc'&&cp!=='geral'&&S.cps.find(c=>c.id===cp))h+=`<div style="margin-bottom:10px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="flex:1">🏆 ${esc(S.cps.find(c=>c.id===cp).n)}</b><button class="b ${dc?'r':''}" data-a="cdel">${dc?'Confirmar: apagar campeonato e inscrições':'🗑 Apagar campeonato'}</button></div><label class="lb" for="pp">Valor (R$)</label><input class="fi" id="pp" type="text" inputmode="decimal" autocomplete="off" placeholder="${S.cps.find(c=>c.id===cp).v!=null?rs(S.cps.find(c=>c.id===cp).v):'0,00'}" value="${esc(pf.p)}"></div>`;
+else if(pk==='insc')h+=`<div style="display:grid;grid-template-columns:1fr 110px;gap:8px;margin-bottom:10px"><div><label class="lb" for="pg">Nome da inscrição</label><input class="fi" id="pg" type="text" autocomplete="off" maxlength="40" placeholder="Ex.: Campeonato" value="${esc(pf.g)}"></div><div><label class="lb" for="pp">Valor (R$)</label><input class="fi" id="pp" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(pf.p)}"></div></div>`;
+else if(g)h+=`<div style="display:grid;grid-template-columns:1fr 110px;gap:8px;margin-bottom:10px"><div><label class="lb" for="pg">Produto</label><input class="fi" id="pg" type="text" autocomplete="off" maxlength="40" placeholder="Ex.: Salgado" value="${esc(pf.g)}"></div><div><label class="lb" for="pp">Preço (R$)</label><input class="fi" id="pp" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(pf.p)}"></div></div>`;
+else if(pk==='salg')h+=`<div class="sub" style="text-align:left">Salgado</div><div style="display:flex;align-items:center;gap:8px"><span class="pr" style="margin:0">R$</span><input class="fi" id="sp" type="text" inputmode="decimal" autocomplete="off" value="${esc(sp)}" style="font-size:32px;font-weight:700;padding:6px 12px;max-width:180px"></div><small style="color:var(--mu)">digite o preço</small>`;
+else h+=`<div class="sub" style="text-align:left">${PR[pk][0]}</div><div class="pr">R$ ${rs(PR[pk][1])}</div>`;
+h+=`</div>`;
+if(!I)h+=cmdHtml();
+h+=`<div class="sum" style="margin-top:12px"><b style="font-size:17px;flex:1">${I?'Inscrições':'Histórico de pedidos'}</b>${L.length?`<span class="chip">Total: R$ ${rs(tot)}</span>`:''}</div>`;
+h+=L.length?`<div class="list">`+L.map(p=>`<div class="li" style="align-items:center"><div style="flex:1">${esc(p.n)} - ${esc(p.p)} ${rs(p.v)} reais${p.k==='insc'&&!p.pago&&!I?' <b>(não pago)</b>':''}${p.fechada?' <small>✓ comanda paga</small>':''}<br><small>${hm(p.t)}</small></div>${p.k==='insc'?`<button class="b" style="flex:0 0 auto" data-a="ppay" data-v="${p.id}">${p.pago?'Desfazer':'Marcar pago'}</button>`:''}<button class="b" style="flex:0 0 auto;min-width:40px" aria-label="Apagar pedido de ${esc(p.n)}" data-a="pdel" data-v="${p.id}">×</button></div>`).join('')+`</div><button class="b ${clr2?'r':''}" style="margin-top:10px;width:100%" data-a="pclr">${clr2?(I?'Confirmar: apagar esta lista':'Confirmar: apagar todos os pedidos'):(I?'🗑 Limpar esta lista':'🗑 Limpar pedidos')}</button>`:I?'<div class="em">Nenhuma inscrição aqui ainda.</div>':'<div class="em">Nenhum pedido ainda. Digite um nome, escolha o produto e toque em Anotar pedido.</div>';
+return h}
+function cmdHtml(){const G={};S.pd.forEach(p=>{if(p.k==='insc'||p.fechada)return;const k=p.n.trim().toLowerCase();(G[k]=G[k]||{k,n:p.n.trim(),it:[],tot:0}).it.push(p);G[k].tot+=p.v});
+const A=Object.values(G);
+let h=`<div class="sum" style="margin-top:12px"><b style="font-size:17px;flex:1">🧾 Comandas abertas</b><span class="chip">${A.length}</span></div>`;
+if(!A.length)return h+'<div class="em">Nenhuma comanda aberta. Quando você anotar um pedido, a comanda da pessoa aparece aqui.</div>';
+return h+A.map(c=>{const M={};c.it.forEach(p=>{const kk=p.p+'|'+p.v;(M[kk]=M[kk]||{p:p.p,v:p.v,q:0}).q++});
+return `<div class="card" style="margin-top:8px"><div style="display:flex;align-items:baseline;gap:8px"><b style="flex:1;font-size:17px">${esc(c.n)}</b><span class="chip">${c.it.length} ${c.it.length===1?'item':'itens'}</span></div>${Object.values(M).map(m=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-top:1px solid var(--bd)"><span>${m.q>1?m.q+'× ':''}${esc(m.p)}</span><span>R$ ${rs(m.v*m.q)}</span></div>`).join('')}<div style="display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding:8px 0 10px;border-top:2px solid var(--bd)"><span>A pagar</span><span>R$ ${rs(c.tot)}</span></div><div style="display:flex;gap:8px"><button class="b" style="flex:1" data-a="cfill" data-v="${esc(c.n)}">+ Adicionar</button><button class="b ${cf===c.k?'r':'p'}" style="flex:1" data-a="cclose" data-v="${esc(c.k)}">${cf===c.k?'Confirmar: pago':'✅ Fechar comanda'}</button></div></div>`}).join('')}
+function prodHtml(){
+let h=`<div class="card"><div style="display:grid;grid-template-columns:1fr;gap:10px"><div><label class="lb" for="xn">Nome do produto</label><input class="fi" id="xn" type="text" autocomplete="off" maxlength="60" placeholder="Ex.: Salgado" value="${esc(xf.n)}"></div><div style="display:grid;grid-template-columns:1fr 110px;gap:8px"><div><label class="lb" for="xc">Código (opcional)</label><input class="fi" id="xc" type="text" autocomplete="off" maxlength="30" placeholder="Pode deixar vazio" value="${esc(xf.c)}"></div><div><label class="lb" for="xv">Preço (R$)</label><input class="fi" id="xv" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(xf.v)}"></div></div></div><button class="b p" style="width:100%;padding:14px;font-size:16px;margin-top:12px" data-a="padd">Salvar produto</button><div class="er2" role="alert">${esc(xe)}</div></div>`;
+h+=`<div class="sum" style="margin-top:12px"><b style="font-size:17px;flex:1">Produtos cadastrados</b><span class="chip">${S.prods.length}</span></div>`;
+h+=S.prods.length?`<div class="list">`+S.prods.slice().sort((a,b)=>a.n.localeCompare(b.n,'pt-BR')).map(x=>`<div class="li" style="align-items:center"><div style="flex:1"><b>${esc(x.n)}</b>${x.c?` <small>· cód. ${esc(x.c)}</small>`:''}<br>R$ ${rs(x.v)}</div><button class="b ${xd===x.id?'r':''}" style="flex:0 0 auto;min-width:40px" data-a="pdelp" data-v="${x.id}" aria-label="Apagar ${esc(x.n)}">${xd===x.id?'Apagar?':'×'}</button></div>`).join('')+`</div>`:'<div class="em">Nenhum produto cadastrado ainda.</div>';
+return h}
+function padd(){const n=xf.n.trim(),c=xf.c.trim();xe='';
+if(!n){xe='Digite o nome do produto.';return}
+const raw=xf.v.trim().replace(/\s/g,'').replace(/^R\$/i,'').replace(',','.'),v=parseFloat(raw);
+if(!raw||!isFinite(v)||v<0){xe='Digite o preço, por exemplo 4,50.';return}
+S.prods.push({id:'p'+Date.now()+Math.random(),n,c,v});xf={n:'',c:'',v:''}}
+function ccreate(){const n=nf.n.trim();if(!n){pe='Digite o nome do campeonato.';return}
+let v=null;if(nf.v.trim()){v=parseFloat(nf.v.trim().replace(/\s/g,'').replace(/^R\$/i,'').replace(',','.'));if(!isFinite(v)||v<0){pe='Valor inválido, use por exemplo 10,00.';return}}
+const id='c'+Date.now();S.cps.push({id,n,v});cp=id;nc=false;nf={n:'',v:''};pe=''}
+function pedir(){const n=pf.n.trim();let p,v;pe='';
+if(!n){pe='Digite o nome da pessoa.';return}
+if(pk==='geral'||pk==='insc'){const C=pk==='insc'?S.cps.find(c=>c.id===cp):null;p=pk==='insc'?'Inscrição'+(C?' ('+C.n+')':pf.g.trim()?' ('+pf.g.trim()+')':''):pf.g.trim();v=(C&&C.v!=null&&!pf.p.trim())?C.v:parseFloat(pf.p.trim().replace(/\s/g,'').replace(/^R\$/i,'').replace(',','.'));
+if(!p){pe='Escreva o nome do produto.';return}
+if(!isFinite(v)||v<0){pe='Escreva o preço, por exemplo 4,50.';return}}
+else if(pk==='salg'){p='Salgado';v=numr(sp);if(!isFinite(v)||v<0){pe='Digite o preço do salgado, por exemplo 8,50.';return}}
+else{p=PR[pk][0];v=PR[pk][1]}
+S.pd.unshift(Object.assign({id:Date.now()+Math.random(),n,p,v,t:Date.now()},pk==='insc'?{k:'insc',pago:pst==='pago',c:cp,pagoEm:pst==='pago'?Date.now():null}:{}));cf=null;sp='8,50';pf={n:'',g:'',p:''}}
+function resumo(since){
+const H=S.hist.filter(x=>x.end>=since),pc=H.filter(x=>x.t==='pc').reduce((a,x)=>a+x.ms,0),ps=H.filter(x=>x.t==='ps').reduce((a,x)=>a+x.ms,0);
+const ped=S.pd.filter(p=>p.k!=='insc'&&p.t>=since).reduce((a,p)=>a+p.v,0);
+const insc=S.pd.filter(p=>p.k==='insc'&&p.pago&&(p.pagoEm||p.t)>=since).reduce((a,p)=>a+p.v,0);
+const recPed=S.pd.filter(p=>p.k!=='insc'&&p.fechada&&(p.fe||p.t)>=since).reduce((a,p)=>a+p.v,0);
+const arec=S.pd.filter(p=>p.k==='insc'?!p.pago:!p.fechada).reduce((a,p)=>a+p.v,0);
+const cred=S.cli.flatMap(c=>c.mov).filter(m=>m.t>=since).reduce((a,m)=>a+(m.tipo==='rec'?m.v:(m.rest||0)),0);
+return{pc,ps,sess:H.length,ped,insc,cred,rec:recPed+insc+cred,arec}}
+function fechar(){const r=resumo(S.fech);S.dias.unshift({id:Date.now(),ini:S.fech||null,fim:Date.now(),pc:r.pc,ps:r.ps,sess:r.sess,ped:r.ped,insc:r.insc,rec:r.rec,arec:r.arec});S.dias=S.dias.slice(0,90);S.fech=Date.now()}
+function totHtml(){const r=resumo(tv==='dia'?S.fech:0),dd=ts=>new Date(ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+let h=`<div class="tabs"><button class="${tv==='dia'?'on':''}" data-a="tv" data-v="dia">📅 Hoje</button><button class="${tv==='tudo'?'on':''}" data-a="tv" data-v="tudo">Tudo</button></div>`;
+h+=`<div class="em" style="padding:2px 0 10px">${tv==='dia'?(S.fech?'Desde o último fechamento ('+dd(S.fech)+')':'Desde o começo (ainda sem fechamento)'):'Tudo desde o começo'}</div>`;
+h+=`<div class="tot"><div class="card"><small>💻 Computadores</small><div class="big">${fh(r.pc)}</div></div><div class="card"><small>🎮 PlayStation</small><div class="big">${fh(r.ps)}</div></div><div class="card all"><small>Total de horas (${r.sess} sessões)</small><div class="big">${fh(r.pc+r.ps)}</div></div><div class="card"><small>🥤 Pedidos vendidos</small><div class="big">R$ ${rs(r.ped)}</div></div><div class="card"><small>🏆 Inscrições pagas</small><div class="big">R$ ${rs(r.insc)}</div></div><div class="card"><small>⏳ A receber (em aberto)</small><div class="big">R$ ${rs(r.arec)}</div></div><div class="card"><small>💳 Recargas e restos pagos</small><div class="big">R$ ${rs(r.cred)}</div></div><div class="card"><small>🪙 Crédito dos clientes</small><div class="big">R$ ${rs(S.cli.reduce((a,c)=>a+sld(c),0))}</div></div><div class="card all"><small>💰 Recebido</small><div class="big">R$ ${rs(r.rec)}</div></div></div>`;
+if(tv==='dia')h+=`<button class="b ${fc?'r':'p'}" style="width:100%;padding:14px;font-size:16px;margin-top:12px" data-a="fecha">${fc?'Confirmar: fechar o dia':'🔒 Fechar o dia'}</button><div class="em" style="padding:6px">Guarda o resumo e começa um dia novo. Nada do histórico é apagado.</div>`;
+h+=`<div class="sum" style="margin-top:14px"><b style="font-size:17px;flex:1">Dias fechados</b><span class="chip">${S.dias.length}</span></div>`;
+h+=S.dias.length?`<div class="list">`+S.dias.map(d=>`<div class="li" style="align-items:center"><div style="flex:1"><b>${d.ini?dd(d.ini):'início'} → ${dd(d.fim)}</b><br><small>💻 ${fh(d.pc)} · 🎮 ${fh(d.ps)} · ${d.sess} sessões</small><br><small>💰 Recebido R$ ${rs(d.rec)} · ⏳ A receber R$ ${rs(d.arec)}</small></div><button class="b ${xd===String(d.id)?'r':''}" style="flex:0 0 auto;min-width:40px" data-a="ddel" data-v="${d.id}" aria-label="Apagar fechamento">${xd===String(d.id)?'Apagar?':'×'}</button></div>`).join('')+`</div>`:'<div class="em">Nenhum dia fechado ainda.</div>';
+if(pai.dono())h+=`<button class="b" style="width:100%;margin-top:16px" data-a="imp">${im?'Fechar':'Trazer dados do site antigo'}</button>${im?`<div class="card" style="margin-top:8px"><label class="lb" for="it">Cole aqui o que você copiou no site antigo</label><textarea class="fi" id="it">${esc(it)}</textarea><button class="b p" style="width:100%;margin-top:8px;padding:12px" data-a="impok">Trazer para ${L.nome}</button><div class="er2" role="status">${esc(ir)}</div></div>`:''}`;
+return h}
+function lista(t){const M=S.st.filter(s=>s.t===t),cur=M.find(s=>s.id===sm);
+if(cur)return `<button class="b" style="margin-bottom:10px" data-a="back">← Voltar para a lista</button><div class="grid">${card(cur)}</div>`;
+const n=M.filter(s=>s.m!=='idle').length;
+return `<div class="sum" style="margin-bottom:10px"><b style="font-size:17px;flex:1">${t==='pc'?'Computadores':'PlayStation'}</b><span class="chip">${n} em uso · ${M.length-n} livres</span></div><div class="ml">`+M.map(s=>{const idle=s.m==='idle',run=!!s.run,c=idle?'':s.over?'over':run?(s.warned?'run warn':'run'):'pau',st=idle?'Livre':s.over?'Tempo esgotado':s.warned&&run?'⏰ Acabando':run?'Em uso':'Pausado',u=used(s),v=idle?'':fmt(s.m==='timed'?Math.max(0,s.tot-u):u);return `<button class="mr ${c}" data-a="open" data-id="${s.id}"><span class="mn">${nm(s)}</span><span class="ms">${st}</span><b class="mt" id="l-${s.id}">${v}</b><span class="arr">›</span></button>`}).join('')+'</div>'}
+const nrm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const numr=s=>parseFloat(String(s).trim().replace(/\s/g,'').replace(/^R\$/i,'').replace(',','.'));
+const sld=c=>Math.round(c.mov.reduce((a,m)=>a+(m.tipo==='rec'?m.v:-(m.cr!=null?m.cr:m.v)),0)*100)/100;
+const qvis=()=>{const q=nrm(qs.trim());return S.cli.filter(c=>!q||nrm(c.n).includes(q)).sort((a,b)=>a.n.localeCompare(b.n,'pt-BR'))};
+function qlistHtml(){const L=qvis();
+return L.length?L.map(c=>{const s=sld(c);return `<button class="mr" data-a="${qsel?'qpick':'cl'}" data-v="${c.id}">${qsel?`<span style="font-size:20px">${qsel.includes(c.id)?'☑️':'⬜'}</span>`:''}<span class="mn">${esc(c.n)}</span><b class="mt" style="color:${s>0?'var(--ok)':s<0?'var(--er)':'var(--mu)'}">R$ ${rs(s)}</b><span class="arr">›</span></button>`}).join(''):`<div class="em">${S.cli.length?'Nenhum cliente encontrado.':'Nenhum cliente ainda. Toque em + Novo cliente.'}</div>`}
+function credHtml(){const c=S.cli.find(x=>x.id===qc);if(c)return detHtml(c);
+const tot=S.cli.reduce((a,x)=>a+sld(x),0);
+let h=`<div class="sum" style="margin-bottom:10px"><b style="font-size:17px;flex:1">Clientes</b><span class="chip">Em créditos: R$ ${rs(tot)}</span></div>`;
+h+=`<div style="display:flex;gap:8px;margin-bottom:10px"><input class="fi" id="cs" type="text" autocomplete="off" placeholder="🔍 Buscar cliente" style="flex:1" value="${esc(qs)}"><button class="b ${qo?'r':'p'}" style="flex:0 0 auto;padding:0 14px;white-space:nowrap" data-a="qnew">${qo?'Fechar':'+ Novo cliente'}</button></div>`;
+h+=`<div style="display:flex;gap:8px;margin-bottom:10px"><button class="b ${qsel?'p':''}" style="flex:1" data-a="qsm">${qsel?'✖ Sair da seleção':'☑ Selecionar'}</button><button class="b ${qcl?'r':''}" style="flex:1" data-a="qclr">${qcl?'Confirmar: limpar todos':'🧹 Limpar clientes'}</button></div>`;
+if(qsel)h+=`<div style="display:flex;gap:8px;margin-bottom:10px"><button class="b" style="flex:1" data-a="qall">Selecionar todos</button><button class="b ${qdc?'r':'p'}" style="flex:1" data-a="qdsel">${qdc?'Confirmar apagar ('+qsel.length+')':'🗑 Apagar selecionados ('+qsel.length+')'}</button></div>`;
+if(qo)h+=`<div class="card" style="border-color:var(--ac);margin:0 0 10px"><div style="display:grid;grid-template-columns:1fr 120px;gap:8px;margin-bottom:10px"><div><label class="lb" for="qn1">Nome do cliente</label><input class="fi" id="qn1" type="text" autocomplete="off" maxlength="40" placeholder="Ex.: Gabriel" value="${esc(qn.n)}"></div><div><label class="lb" for="qn2">Crédito (R$)</label><input class="fi" id="qn2" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(qn.v)}"></div></div><button class="b p" style="width:100%;padding:12px" data-a="qcreate">Criar cliente</button><div class="er2" role="alert">${esc(qe)}</div></div>`;
+h+=`<div class="ml" id="qlist">${qlistHtml()}</div>`;return h}
+function detHtml(c){const s=sld(c),M=c.mov.slice().sort((a,b)=>b.t-a.t);
+let h=`<button class="b" style="margin-bottom:10px" data-a="qback">← Voltar para os clientes</button>`;
+h+=`<div class="card" style="text-align:center;margin-top:0"><div class="sub">${esc(c.n)}</div><div class="pr" style="font-size:40px;margin:4px 0;color:${s>0?'var(--ok)':s<0?'var(--er)':'var(--tx)'}">R$ ${rs(s)}</div><small style="color:var(--mu)">saldo de créditos</small></div>`;
+h+=`<div class="card"><label class="lb" for="qr1">➕ Adicionar crédito (R$)</label><div style="display:flex;gap:8px"><input class="fi" id="qr1" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" style="flex:1" value="${esc(qr)}"><button class="b p" style="flex:0 0 auto;padding:0 16px" data-a="qadd">Adicionar</button></div></div>`;
+h+=`<div class="card"><b>🛒 Adicionar produto</b><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0">${['refri','monster','agua'].map(k=>`<button class="b ${qp===k?'p':''}" style="padding:12px 4px" data-a="qprod" data-v="${k}"><b>${PR[k][0]}</b><br><small>R$ ${rs(PR[k][1])}</small></button>`).join('')}<button class="b ${qp==='outro'?'p':''}" style="padding:12px 4px" data-a="qprod" data-v="outro"><b>Outro produto</b><br><small>nome e preço</small></button></div>${qp==='outro'?`<div style="display:grid;grid-template-columns:1fr 100px;gap:8px;margin-bottom:10px"><div><label class="lb" for="qk1">Produto</label><input class="fi" id="qk1" type="text" autocomplete="off" maxlength="40" placeholder="Ex.: Salgado" value="${esc(qk.g)}"></div><div><label class="lb" for="qk2">Preço (R$)</label><input class="fi" id="qk2" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${esc(qk.p)}"></div></div>`:''}<button class="b ${qdv?'p':''}" style="width:100%;margin-bottom:10px" data-a="qdiv">${qdv?'✖ Cancelar divisão':'➗ Dividir pagamento'}</button>${qdv?`<label class="lb" for="qv1">Quanto vai no crédito (R$)</label><input class="fi" id="qv1" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 10" value="${esc(qv)}" style="margin-bottom:10px">`:''}<div id="qpay">${qpayHtml(c)}</div><button class="b p" style="width:100%;padding:13px;margin-top:10px" data-a="qconf">Abater do crédito</button><div class="er2" role="alert">${esc(qe)}</div></div>`;
+h+=`<div class="sum" style="margin-top:12px"><b style="font-size:17px;flex:1">Extrato</b><span class="chip">${M.length}</span></div>`;
+h+=M.length?`<div class="list">`+M.map(m=>{const cmp=m.tipo==='cmp',val=cmp&&m.cr!=null?m.cr:m.v,FP={debito:'Débito',credito:'Crédito (cartão)',pix:'Pix',dinheiro:'Dinheiro'};
+const det=cmp?(m.rest>0?`Preço R$ ${rs(m.v)} · restante R$ ${rs(m.rest)}${m.fp?' no '+FP[m.fp]:' (forma não informada)'}`:`Preço R$ ${rs(m.v)}${m.fp?' · '+FP[m.fp]:''}`):'';
+return `<div class="li" style="align-items:center"><div style="flex:1"><b style="color:${cmp?'var(--er)':'var(--ok)'}">${cmp?'−':'+'} R$ ${rs(val)}</b> · ${esc(m.desc)}${det?'<br><small>'+det+'</small>':''}<br><small>${dt(m.t)}</small></div><button class="b" style="flex:0 0 auto;min-width:40px" aria-label="Desfazer lançamento" data-a="qdelm" data-v="${m.id}">×</button></div>`}).join('')+`</div>`:'<div class="em">Nenhum lançamento ainda.</div>';
+h+=`<button class="b ${qd?'r':''}" style="margin-top:12px;width:100%" data-a="qdel">${qd?'Confirmar: apagar cliente':'🗑 Apagar cliente'}</button>`;return h}
+function qcreate(){const n=qn.n.trim();qe='';if(!n){qe='Digite o nome do cliente.';return}
+if(S.cli.some(x=>nrm(x.n)===nrm(n))){qe='Já existe um cliente com esse nome.';return}
+let v=0;if(qn.v.trim()){v=numr(qn.v);if(!isFinite(v)||v<0){qe='Valor inválido, use por exemplo 20,00.';return}}
+const c={id:'c'+Date.now()+Math.random(),n,mov:[]};if(v>0)c.mov.push({id:Date.now()+Math.random(),t:Date.now(),tipo:'rec',desc:'Crédito inicial',v:Math.round(v*100)/100});
+S.cli.push(c);qn={n:'',v:''};qo=false;qc=c.id;qr='';qk={g:'',p:''};qd=false}
+function qadd(){const c=S.cli.find(x=>x.id===qc);if(!c)return;const v=numr(qr);qe='';if(!isFinite(v)||v<=0){qe='Digite um valor, por exemplo 20,00.';return}
+c.mov.push({id:Date.now()+Math.random(),t:Date.now(),tipo:'rec',desc:'Crédito adicionado',v:Math.round(v*100)/100});qr=''}
+function qcalc(c){let v=null;if(qp==='outro'){const x=numr(qk.p);if(isFinite(x)&&x>0)v=x}else if(qp&&PR[qp])v=PR[qp][1];
+if(v==null)return null;v=Math.round(v*100)/100;const s=Math.max(0,sld(c));let cr=Math.min(v,s),div=false;
+if(qdv&&qv.trim()){const x=numr(qv);if(isFinite(x)&&x>=0){div=true;cr=Math.min(x,v)}}
+cr=Math.round(cr*100)/100;return{v,s,cr,out:Math.round((v-cr)*100)/100,div,over:div&&cr>s+1e-9}}
+function qpayHtml(c){const k=qcalc(c);let sum='Escolha um produto para ver o desconto.',r=0;
+if(k){r=k.out;sum=k.over?`<b style="color:var(--er)">O cliente só tem R$ ${rs(k.s)} de crédito.</b>`:r>0?`Preço R$ ${rs(k.v)} · do crédito R$ ${rs(k.cr)} · <b>restante R$ ${rs(r)}</b> · saldo fica R$ ${rs(k.s-k.cr)}`:`Preço R$ ${rs(k.v)} · sai do crédito, ficam R$ ${rs(k.s-k.v)}`}
+return `<div class="em" style="text-align:left;padding:4px 0 8px">${sum}</div><label class="lb">${r>0?'O restante (R$ '+rs(r)+') pagou no (opcional)':'Forma de pagamento (opcional)'}</label><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${[['debito','💳 Débito'],['credito','💳 Crédito (cartão)'],['pix','⚡ Pix'],['dinheiro','💵 Dinheiro']].map(([k2,l])=>`<button class="b ${qm===k2?'p':''}" data-a="qmeth" data-v="${k2}">${l}</button>`).join('')}</div>`}
+function qconf(){const c=S.cli.find(x=>x.id===qc);if(!c)return;qe='';let n,v;
+if(qp==='outro'){n=qk.g.trim();v=numr(qk.p);if(!n){qe='Escreva o nome do produto.';return}if(!isFinite(v)||v<=0){qe='Escreva o preço, por exemplo 4,50.';return}}
+else if(qp&&PR[qp]){n=PR[qp][0];v=PR[qp][1]}else{qe='Escolha o produto.';return}
+v=Math.round(v*100)/100;if(qdv&&qv.trim()){const x=numr(qv);if(!isFinite(x)||x<0){qe='Valor do crédito inválido, use por exemplo 10,00.';return}}
+const K=qcalc(c);if(K.over){qe='O cliente só tem R$ '+rs(K.s)+' de crédito.';return}const cr=K.cr,rest=K.out;
+c.mov.push({id:Date.now()+Math.random(),t:Date.now(),tipo:'cmp',desc:n,v,cr,rest,fp:qm||''});qp=null;qm='';qdv=false;qv='';qk={g:'',p:''}}
+function render(){
+const tb=[['pc','💻 Computadores'],['ps','🎮 PlayStation'],['ped','🥤 Pedidos'],['insc','🏆 Inscrição'],['cred','💳 Créditos'],['prod','📦 Produtos'],['hist','🕘 Histórico'],['tot','Σ Total']];
+document.getElementById('tabs').innerHTML=tb.map(([k,l])=>`<button class="${tab===k?'on':''}" data-a="tab" data-v="${k}">${l}</button>`).join('');
+let h='';
+if(tab==='pc'||tab==='ps')h=lista(tab);
+else if(tab==='ped'){if(pk==='insc')pk='refri';h=pedHtml()}
+else if(tab==='insc'){pk='insc';h=pedHtml()}
+else if(tab==='cred')h=credHtml();
+else if(tab==='prod')h=prodHtml();
+else if(tab==='hist'){const n=hl(hs).length;const names=S.st.filter(s=>s.t===hs).map(nm);
+h=`<div class="tabs"><button class="${hs==='pc'?'on':''}" data-a="hs" data-v="pc">Horas computadores</button><button class="${hs==='ps'?'on':''}" data-a="hs" data-v="ps">Horas PlayStation</button></div>
+<div class="tabs"><button class="${hf==='all'?'on':''}" data-a="hf" data-v="all">Todos</button>${names.map(x=>`<button class="${hf===x?'on':''}" data-a="hf" data-v="${x}">${x}</button>`).join('')}</div><div class="sum"><span class="chip">Total: ${fh(hl(hs).reduce((a,x)=>a+x.ms,0))}</span><span class="chip">${n} sessões</span>${n?(sel?`<button class="b ${clr?'r':''}" style="flex:0 0 auto" data-a="delsel">${clr?'Confirmar apagar':'🗑 Apagar selecionados ('+sel.length+')'}</button><button class="b" style="flex:0 0 auto" data-a="selall">Marcar todos</button><button class="b" style="flex:0 0 auto" data-a="selx">Cancelar</button>`:`<button class="b p" style="flex:0 0 auto" data-a="selon">☑ Selecionar</button><button class="b ${clr?'r':''}" style="flex:0 0 auto" data-a="clr">${clr?'Confirmar: apagar tudo':'🗑 Limpar '+(hf==='all'?(hs==='pc'?'todos os PCs':'todos os Play'):hf)}</button>`):''}</div>${hlist(hs)}`}
+else h=totHtml();
+const mn=document.getElementById('main');mn.className=(tab==='ped'||tab==='insc'||tab==='hist')?'vert':'';mn.innerHTML=h;
+const u=S.st.filter(s=>s.m!=='idle').length;document.getElementById('hdr').textContent=u+' em uso · '+(S.st.length-u)+' livres';upd()}
+function upd(){for(const s of S.st){if(s.m==='idle')continue;const u=used(s),v=fmt(s.m==='timed'?Math.max(0,s.tot-u):u),l=document.getElementById('l-'+s.id);if(l)l.textContent=v;const t=document.getElementById('t-'+s.id);if(!t)continue;t.textContent=v;t.classList.toggle('low',s.m==='timed'&&s.tot-u<300000);const e=document.getElementById('e-'+s.id);if(e)e.textContent=s.run?hm(Date.now()+s.tot-u):s.over&&s.endAt?hm(s.endAt)+' (acabou)':'pausado'}}
+function tick(){let ch=acaba();
+for(const s of S.st)if(s.m==='timed'&&s.run&&!s.warned&&s.tot>=120000){const th=s.tot>600000?300000:60000,r=s.tot-used(s);if(r>0&&r<=th){s.warned=true;ch=true;if(novo('w',s))beepWarn()}}
+wake();if(ch)calma();else upd();avisos()}
+function start(s,ms){s.m=ms?'timed':'free';s.tot=ms;s.el=0;s.run=Date.now();s.start=Date.now();s.over=false;s.warned=false}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,s=S.st.find(x=>x.id===b.dataset.id);if(!pronto)return;
+if(s&&['start','custom','toggle','add','stop'].includes(a)){delete s._o;delete s.endAt}
+if(a==='tab'||a==='hs'||a==='hf')sel=null;
+if(a==='tab'){tab=b.dataset.v;sm=null;qc=null;qo=false;qe='';qd=false;qsel=null;qdc=false;qcl=false;clr=false;clr2=false;pe='';xd=null;xe='';cf=null;fc=false}
+else if(a==='hs'){hs=b.dataset.v;hf='all';clr=false}
+else if(a==='hf'){hf=b.dataset.v;clr=false}
+else if(a==='selon'){sel=[];clr=false}else if(a==='selx'){sel=null;clr=false}else if(a==='pick'){const k=+b.dataset.v;sel=sel.includes(k)?sel.filter(y=>y!==k):[...sel,k];clr=false}else if(a==='selall'){sel=hl(hs).map(x=>x.end);clr=false}else if(a==='delsel'){if(!sel.length)return;if(clr){S.hist=S.hist.filter(x=>!sel.includes(x.end));sel=null;clr=false}else clr=true}
+else if(a==='clr'){if(clr){S.hist=S.hist.filter(x=>!(x.t===hs&&(hf==='all'||x.name===hf)));clr=false}else clr=true}
+else if(a==='open'){tab=s.t;sm=s.id;clr=false}
+else if(a==='back'){sm=null}
+else if(a==='qnew'){qo=!qo;qe=''}
+else if(a==='qcreate'){qcreate()}
+else if(a==='cl'){qc=b.dataset.v;qe='';qr='';qk={g:'',p:''};qd=false;qp=null;qm='';qdv=false;qv=''}
+else if(a==='qback'){qc=null;qe='';qd=false}
+else if(a==='qadd'){qadd()}
+else if(a==='qprod'){qp=b.dataset.v;qe=''}
+else if(a==='qdiv'){qdv=!qdv;qv='';qe=''}
+else if(a==='qmeth'){qm=(qm===b.dataset.v)?'':b.dataset.v}
+else if(a==='qconf'){qconf()}
+else if(a==='qsm'){qsel=qsel?null:[];qdc=false}
+else if(a==='qpick'){const k=b.dataset.v;qsel=qsel.includes(k)?qsel.filter(x=>x!==k):qsel.concat(k);qdc=false}
+else if(a==='qall'){qsel=Array.from(new Set(qsel.concat(qvis().map(c=>c.id))));qdc=false}
+else if(a==='qdsel'){if(qsel&&qsel.length){if(qdc){S.cli=S.cli.filter(c=>!qsel.includes(c.id));qsel=null;qdc=false}else qdc=true}}
+else if(a==='qclr'){if(qcl){S.cli=[];qsel=null;qdc=false;qcl=false}else qcl=true}
+else if(a==='qdelm'){const c=S.cli.find(x=>x.id===qc);if(c)c.mov=c.mov.filter(m=>String(m.id)!==b.dataset.v)}
+else if(a==='qdel'){if(qd){S.cli=S.cli.filter(x=>x.id!==qc);qc=null;qd=false}else qd=true}
+else if(a==='imp'){im=!im;it='';ir=''}else if(a==='impok'){ir=traz(it);if(ir[0]==='✓')it=''}
+else if(a==='tv'){tv=b.dataset.v;fc=false}
+else if(a==='fecha'){if(fc){fechar();fc=false}else fc=true}
+else if(a==='ddel'){if(xd===b.dataset.v){S.dias=S.dias.filter(d=>String(d.id)!==b.dataset.v);xd=null}else xd=b.dataset.v}
+else if(a==='cfill'){pf.n=b.dataset.v;pe='';setTimeout(()=>{try{frameElement.scrollIntoView({behavior:'smooth'})}catch(e){}},0)}
+else if(a==='cclose'){if(cf===b.dataset.v){S.pd.forEach(p=>{if(p.k!=='insc'&&!p.fechada&&p.n.trim().toLowerCase()===cf){p.fechada=true;p.fe=Date.now()}});cf=null}else cf=b.dataset.v}
+else if(a==='padd'){padd();if(!xe)setTimeout(()=>{const i=document.getElementById('xn');i&&i.focus()},0)}
+else if(a==='pdelp'){if(xd===b.dataset.v){S.prods=S.prods.filter(x=>x.id!==b.dataset.v);xd=null}else xd=b.dataset.v}
+else if(a==='cp'){cp=b.dataset.v;nc=false;dc=false;pe='';clr2=false}
+else if(a==='cnew'){nc=true;pe='';dc=false}
+else if(a==='ccancel'){nc=false;pe=''}
+else if(a==='ccreate')ccreate();
+else if(a==='cdel'){if(dc){S.cps=S.cps.filter(c=>c.id!==cp);S.pd=S.pd.filter(p=>!(p.k==='insc'&&p.c===cp));cp='geral';dc=false}else dc=true}
+else if(a==='pst'){pst=b.dataset.v;pe='';clr2=false;dc=false}
+else if(a==='ppay'){const q=S.pd.find(p=>String(p.id)===b.dataset.v);if(q){q.pago=!q.pago;q.pagoEm=q.pago?Date.now():null}clr2=false}
+else if(a==='pk'){pk=b.dataset.v;pe='';clr2=false;dc=false;nc=false;cf=null}
+else if(a==='pedir'){pedir();if(!pe)setTimeout(()=>{const i=document.getElementById('pn');i&&i.focus()},0)}
+else if(a==='pdel'){S.pd=S.pd.filter(p=>String(p.id)!==b.dataset.v);clr2=false}
+else if(a==='pclr'){if(clr2){S.pd=pk==='insc'?S.pd.filter(p=>!(p.k==='insc'&&(p.c||'geral')===cp&&(p.pago?'pago':'nao')===pst)):S.pd.filter(p=>p.k==='insc');clr2=false}else clr2=true}
+else if(a==='start')start(s,+b.dataset.ms);
+else if(a==='custom'){const h=+document.getElementById('h-'+s.id).value||0,m=+document.getElementById('m-'+s.id).value||0,ms=(h*60+m)*60000;if(ms<=0)return;start(s,ms)}
+else if(a==='toggle'){if(s.run){s.el+=Date.now()-s.run;s.run=null}else{s.run=Date.now();s.over=false}}
+else if(a==='add'){s.warned=false;s.tot+=+b.dataset.ms;if(s.over){s.over=false;s.run=Date.now()}}
+else if(a==='stop'){const R=1800000,u=used(s),ms=s.m==='timed'?(u>=s.tot?s.tot:Math.min(s.tot,Math.max(R,Math.round(u/R)*R))):u;S.hist.push({t:s.t,name:nm(s),m:s.m,start:s.start,end:Date.now(),ms,real:u});Object.assign(s,{m:'idle',tot:0,el:0,run:null,start:null,over:false,warned:false});sm=null}
+save();render()});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='pn')pf.n=e.target.value;else if(i==='pg')pf.g=e.target.value;else if(i==='pp')pf.p=e.target.value;else if(i==='sp')sp=e.target.value});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&['pn','pg','pp','sp'].includes(e.target.id)){pedir();save();render();if(!pe){const i=document.getElementById('pn');i&&i.focus()}}});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='cn')nf.n=e.target.value;else if(i==='cv')nf.v=e.target.value});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='cn'||e.target.id==='cv')){ccreate();save();render()}});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='xn')xf.n=e.target.value;else if(i==='xc')xf.c=e.target.value;else if(i==='xv')xf.v=e.target.value});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&['xn','xc','xv'].includes(e.target.id)){padd();save();render();if(!xe){const i=document.getElementById('xn');i&&i.focus()}}});
+document.addEventListener('input',e=>{const i=e.target.id,v=e.target.value;if(i==='cs'){qs=v;const el=document.getElementById('qlist');if(el)el.innerHTML=qlistHtml()}else if(i==='qn1')qn.n=v;else if(i==='qn2')qn.v=v;else if(i==='qr1')qr=v;else if(i==='qk1')qk.g=v;else if(i==='qk2'){qk.p=v;const el=document.getElementById('qpay'),c=S.cli.find(x=>x.id===qc);if(el&&c)el.innerHTML=qpayHtml(c)}else if(i==='qv1'){qv=v;const el=document.getElementById('qpay'),c=S.cli.find(x=>x.id===qc);if(el&&c)el.innerHTML=qpayHtml(c)}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const i=e.target.id;if(i==='qn1'||i==='qn2')qcreate();else if(i==='qr1')qadd();else if(i==='qk1'||i==='qk2'||i==='qv1')qconf();else return;save();render()});
+document.addEventListener('input',e=>{if(e.target.id==='it')it=e.target.value});
+if(pai&&L){document.getElementById('ln').textContent=L.nome;document.title='Legião Games '+L.nome;
+ try{for(const[k,j]of JSON.parse(localStorage.getItem(PK))||[])pend.set(k,j)}catch(e){}
+ monta();document.getElementById('main').innerHTML='<div class="em">Abrindo os dados da loja…</div>';
+ new ResizeObserver(()=>{try{frameElement.style.height=document.body.offsetHeight+4+'px'}catch(e){}}).observe(document.body);
+ puxa();setInterval(()=>{if(pronto)tick()},1000);
+ sb.channel('arena-'+loja).on('postgres_changes',{event:'*',schema:'public',table:'arena'},p=>{const o=p.eventType==='DELETE'?p.old:p.new;if(o&&o.loja===loja)remoto(o.tipo,o.id,p.eventType==='DELETE'?null:o.dados)}).subscribe(x=>{if(x==='SUBSCRIBED'&&Date.now()-ultima>3000)puxa()});
+ addEventListener('online',()=>{puxa();envia()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-ultima>300000)puxa()});
+ addEventListener('pagehide',()=>{try{sb.removeChannel(sb.getChannels().find(c=>c.topic.endsWith('arena-'+loja)))}catch(e){}})}
+</script></body></html>
