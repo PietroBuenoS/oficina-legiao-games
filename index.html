@@ -208,7 +208,7 @@ nav button{flex:1 1 auto;padding-inline:5px;font-size:17px;white-space:nowrap}na
 <div id="aloja" hidden><button id="atroca">‹ Trocar de loja</button><iframe id="afr" title="Legião Games Arena"></iframe></div></section>
 <main class="w">
 <section id="vlista">
-<div class="bus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="busca" type="search" autocomplete="off" aria-label="Buscar" placeholder="Buscar por descrição, serial, cliente ou número"></div>
+<div class="bus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="busca" type="search" autocomplete="off" aria-label="Buscar" placeholder="Buscar: entrada 4, cliente ou serial"></div>
 <div id="filtros" role="group" aria-label="Filtrar"></div>
 <div id="lista"><div class="vazio"><p>Abrindo os registros…</p></div></div>
 <button id="mais" hidden>Mostrar mais</button>
@@ -287,12 +287,16 @@ const garAte=x=>{const d=new Date(x.saida.t);d.setDate(d.getDate()+(x.saida.gar|
 const naGar=x=>x.saida&&x.saida.gar>0&&iso(Date.now())<=iso(garAte(x));
 let itens=[],pronto=false,erro='',tab='loja',fil='todos',lim=60,edita=null,alvo=null,fone='',mes=0,gravar=null,apagar=null,tt;
 
+// "entrada 4", "nº 4" ou "#4" mostram só a entrada 4, esteja na loja ou nas saídas; "4" sozinho mostra ela primeiro
+const numEnt=q=>{const m=q.match(/^(entrada\s*(?:n?[º°#.]*)|n[º°.]|#)?\s*0*(\d+)$/);return m?{n:m[2],so:!!m[1]}:null};
 function visiveis(){
-  const q=nrm($('busca').value.trim()),qs=ser(q);
-  return itens.filter(x=>(tab==='loja')===!x.saida)
+  let q=nrm($('busca').value.trim());if(q==='entrada')q='';
+  const qs=ser(q),N=numEnt(q),alvoN=N?itens.filter(x=>String(x.n)===N.n):[];
+  if(N&&N.so)return alvoN;
+  return alvoN.concat(itens.filter(x=>!alvoN.includes(x)&&(tab==='loja')===!x.saida)
   .filter(x=>tab==='loja'?(fil==='todos'||x.st===fil||(fil==='atraso'&&atraso(x))):(fil==='todos'||(fil==='pagar'&&deve(x))||(fil==='gar'&&naGar(x))))
-  .filter(x=>!q||nrm([x.desc,x.cliente,x.defeito,x.servico,x.serial,x.fone].join(' ')).includes(q)||(qs&&ser(x.serial).includes(qs))||String(x.n)===q.replace(/^(entrada|n[ºo°]?|#)\s*/,''))
-  .sort((a,b)=>tab==='loja'?b.t-a.t||b.n-a.n:b.saida.t-a.saida.t||b.n-a.n)}
+  .filter(x=>!q||nrm([x.desc,x.cliente,x.defeito,x.servico,x.serial,x.fone].join(' ')).includes(q)||(qs&&ser(x.serial).includes(qs)))
+  .sort((a,b)=>tab==='loja'?b.t-a.t||b.n-a.n:b.saida.t-a.saida.t||b.n-a.n))}
 const atraso=x=>!x.saida&&x.prazo&&x.prazo<iso(Date.now());
 const deve=x=>x.saida&&x.saida.pg==='nao'&&x.saida.val>0;
 const ic=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
@@ -331,6 +335,7 @@ function pinta(){
   const L=visiveis();$('mais').hidden=L.length<=lim;
   if(L.length)$('lista').innerHTML=L.slice(0,lim).map(cartao).join('');
   else if(!pronto)$('lista').innerHTML=`<div class="vazio"><p>${erro?'Os registros não abriram.':'Abrindo os registros…'}</p></div>`;
+  else if(numEnt(nrm($('busca').value.trim()))?.so)$('lista').innerHTML='<div class="vazio"><h2>Entrada não encontrada</h2><p>Não existe entrada com esse número, nem na loja nem nas saídas.</p></div>';
   else if($('busca').value.trim()||fil!=='todos')$('lista').innerHTML='<div class="vazio"><h2>Nada encontrado</h2><p>Mude a busca ou o filtro. Confira também a outra tela: o item pode estar em '+(tab==='loja'?'Saídas':'Na loja')+'.</p></div>';
   else $('lista').innerHTML=tab==='loja'?'<div class="vazio"><h2>Nenhum item na loja</h2><p>Toque em “Nova entrada” quando chegar algo para consertar. A serial é opcional.</p></div>':'<div class="vazio"><h2>Nenhuma saída ainda</h2><p>Quando você der saída em um item, ele aparece aqui com o valor e a garantia.</p></div>'}
 function pintaMes(){
