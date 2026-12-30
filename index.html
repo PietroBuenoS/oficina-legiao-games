@@ -180,6 +180,13 @@ nav button{flex:1 1 auto;padding-inline:5px;font-size:17px;white-space:nowrap}na
 <label class="ver"><input id="l-lem" type="checkbox" checked>Lembrar meu login neste aparelho</label>
 <p class="er" id="ler" role="alert"></p>
 <button class="p" id="lbt" disabled>Entrar</button><button type="button" id="lesq" class="lk">Esqueci a senha</button></form>
+<form id="fnov" class="cx" novalidate hidden><h2>Crie sua nova senha</h2><p class="mu">Depois de salvar, você entra no site com a senha nova.</p>
+<input type="text" id="n-email" autocomplete="username" hidden>
+<label>Nova senha<input id="n-senha" type="password" autocomplete="new-password"></label>
+<label>Repita a nova senha<input id="n-senha2" type="password" autocomplete="new-password"></label>
+<label class="ver"><input id="n-ver" type="checkbox">Mostrar senha</label>
+<p class="er" id="nor" role="alert"></p>
+<button class="p" id="nbt">Salvar nova senha</button><button type="button" id="nsair" class="lk">Cancelar</button></form>
 <div id="fesp" class="cx" hidden><h2 id="est">Conta criada</h2><p><b id="esn"></b></p><p id="esx"></p><p class="er" id="esr" role="status"></p><button class="p" id="ever">Já liberaram</button><button id="esair">Sair</button></div>
 </section>
 <main class="w">
@@ -425,7 +432,7 @@ if(noWin){addEventListener('beforeinstallprompt',e=>{e.preventDefault();convite=
 async function nuvem(){
   naNuvem=true;pintaBaixar();
   let modo='entrar',quem=null,canal=null,vez=0,trocando=false;
-  const tela=(q,t)=>{document.body.classList.add('fora');$('login').hidden=false;$('flog').hidden=q!=='login';$('fesp').hidden=q!=='espera';$(q==='espera'?'esr':'ler').textContent=t||''};
+  const tela=(q,t)=>{document.body.classList.add('fora');$('login').hidden=false;$('flog').hidden=q!=='login';$('fesp').hidden=q!=='espera';$('fnov').hidden=q!=='nova';$(q==='espera'?'esr':q==='nova'?'nor':'ler').textContent=t||''};
   function troca(m){modo=m;const c=m==='criar';document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
     $('lt').textContent=c?'Criar conta':'Entrar';$('lbt').textContent=c?'Criar minha conta':'Entrar';$('lcn').hidden=$('lcs').hidden=!c;$('lesq').hidden=c;$('l-senha').autocomplete=c?'new-password':'current-password';
     $('lexp').textContent=c?'Depois de criar, o dono da loja libera o seu acesso.':'Só quem tem conta da loja vê as manutenções.';$('ler').textContent=''}
@@ -447,6 +454,11 @@ async function nuvem(){
   poeEmail();
   const volta=new URLSearchParams(location.hash.slice(1)),falhou=volta.get('error_code')||volta.get('error');
   if(falhou)history.replaceState(null,'',location.pathname);
+  // Link de "Esqueci a senha": pede a senha nova antes de abrir o site, mesmo se a página for recarregada
+  if(volta.get('type')==='recovery')tenta(()=>sessionStorage.setItem('novasenha','1'));
+  trocando=volta.get('type')==='recovery'||tenta(()=>sessionStorage.getItem('novasenha'))==='1';
+  const fimTroca=()=>{trocando=false;tenta(()=>sessionStorage.removeItem('novasenha'));$('fnov').reset();['n-senha','n-senha2'].forEach(i=>$(i).type='password')};
+  const pedeNova=u=>{if(u?.email)$('n-email').value=u.email;tela('nova');$('n-senha').focus()};
   const sb=supabase.createClient(url,chave,{auth:{storage:guarda}}),TB='manutencoes';
   // O botão do Google só aparece depois que ele for ligado no Supabase
   fetch(url+'/auth/v1/settings',{headers:{apikey:chave}}).then(x=>x.json()).then(x=>{$('lgoo').hidden=!x.external?.google}).catch(()=>{});
@@ -488,10 +500,11 @@ async function nuvem(){
   function saiu(t){quem=null;limpa();poeEmail();tela('login',t);$('lbt').disabled=false}
   function espera(c){limpa();$('esn').textContent=c.nome;const b=c.situacao==='bloqueado';$('est').textContent=b?'Acesso bloqueado':'Conta criada';$('esx').textContent=b?'O dono da loja bloqueou esta conta. Fale com ele se foi engano.':'Agora falta o dono da loja liberar o seu acesso, na aba Conta. Depois disso, toque em “Já liberaram”.';tela('espera')}
   async function entrou(u){
+    if(trocando)return pedeNova(u);
     if(quem===u.id&&eu)return;quem=u.id;let c;
     try{c=ok(await sb.rpc('minha_conta'))}catch(e){quem=null;return tela('login',e.code==='PGRST202'?'O banco ainda não foi preparado. Rode o banco.sql no Supabase.':'Não consegui falar com o banco. Confira a internet e tente de novo.')}
     if(c.situacao!=='ativo')return espera(c);
-    eu=c;document.body.classList.remove('fora');$('login').hidden=true;$('tconta').hidden=$('mbaixar').hidden=false;if(trocando)tab='conta';pinta();pintaConta();carrega();equipe();
+    eu=c;document.body.classList.remove('fora');$('login').hidden=true;$('tconta').hidden=$('mbaixar').hidden=false;pinta();pintaConta();carrega();equipe();
     canal=sb.channel('manut').on('postgres_changes',{event:'*',schema:'public',table:TB},()=>carrega()).on('postgres_changes',{event:'*',schema:'public',table:'contas'},()=>confere()).subscribe(s=>{if(s==='SUBSCRIBED')carrega()})}
   $('flog').onsubmit=async e=>{e.preventDefault();const email=$('l-email').value.trim(),password=$('l-senha').value,nome=$('l-nome').value.trim(),c=modo==='criar',er=(t,i)=>{$('ler').textContent=t;$(i).focus()};
     if(c&&!nome)return er('Escreva o seu nome.','l-nome');
@@ -515,12 +528,24 @@ async function nuvem(){
   $('ever').onclick=async()=>{const{data}=await sb.auth.getSession();if(!data.session)return saiu();quem=null;await entrou(data.session.user);if(!eu)$('esr').textContent='Ainda não foi liberada.'};
   $('fsen').onsubmit=async e=>{e.preventDefault();const p=$('c-senha').value;$('csr').textContent='';
     if(p.length<8){$('csr').textContent='A senha precisa ter pelo menos 8 caracteres.';return}
-    const{error}=await sb.auth.updateUser({password:p});if(error)$('csr').textContent=diz(error);else{trocando=false;$('fsen').reset();toast('Senha trocada')}};
+    const{error}=await sb.auth.updateUser({password:p});if(error)$('csr').textContent=diz(error);else{$('fsen').reset();toast('Senha trocada')}};
+  $('n-ver').onchange=e=>['n-senha','n-senha2'].forEach(i=>$(i).type=e.target.checked?'text':'password');
+  $('nsair').onclick=async()=>{fimTroca();await sair()};
+  $('fnov').onsubmit=async e=>{e.preventDefault();const p=$('n-senha').value,er=(t,i)=>{$('nor').textContent=t;$(i).focus()};
+    if(p.length<8)return er('A senha precisa ter pelo menos 8 caracteres.','n-senha');
+    if(p!==$('n-senha2').value)return er('As duas senhas estão diferentes.','n-senha2');
+    $('nbt').disabled=true;$('nor').textContent='';
+    try{const{data,error}=await sb.auth.updateUser({password:p});
+      if(error)$('nor').textContent=error.name==='AuthSessionMissingError'?'Este link venceu. Cancele e peça outro.':diz(error);
+      else{fimTroca();quem=null;await entrou(data.user);toast('Senha nova salva')}
+    }catch(x){$('nor').textContent=diz(x)}
+    $('nbt').disabled=false};
   $('clista').onclick=e=>{const b=e.target.closest('[data-c]');if(b){b.disabled=true;mudaConta(b.dataset.c,b.dataset.v)}};
   $('mbaixar').onclick=baixa;
-  sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>{trocando=true;if(eu){tab='conta';pinta()}$('csr').textContent='Escreva a sua senha nova.'});if(ev==='SIGNED_OUT'&&quem)setTimeout(()=>quem&&saiu('Sua sessão acabou. Entre de novo.'))});
+  sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&quem)setTimeout(()=>quem&&saiu('Sua sessão acabou. Entre de novo.'))});
   addEventListener('visibilitychange',()=>{if(!document.hidden&&eu)confere()});addEventListener('online',()=>eu&&confere());
   const{data}=await sb.auth.getSession();$('lbt').disabled=false;
+  if(!data.session)fimTroca();
   if(data.session)await entrou(data.session.user);else{$($('l-email').value?'l-senha':'l-email').focus();
     if(falhou)$('ler').textContent=falhou==='otp_expired'?'Este link já foi usado ou venceu. Peça outro em “Esqueci a senha”.':falhou==='access_denied'?'A entrada foi cancelada.':'Não deu para entrar por esse link. Tente de novo.'}}
 function baixa(){
