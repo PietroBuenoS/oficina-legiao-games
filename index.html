@@ -56,7 +56,7 @@ nav button[aria-pressed=true]{color:#fff;background:linear-gradient(#0000,rgba(2
 .pes{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--c1);border:1px solid var(--bd);border-radius:7px;padding:14px 16px;margin-bottom:10px;overflow-wrap:anywhere}
 .pes .ac .p{flex-basis:auto;font-size:15px;min-height:44px;padding-inline:18px}
 .bx{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--c1);border:1px solid var(--bd);border-radius:7px;padding:26px}
-.bx h2{font-size:34px}.bx p{max-width:58ch;margin:10px 0}.bx .p{min-height:56px;font-size:19px;padding-inline:26px;margin-top:8px}.bx svg{width:100%;max-width:300px;justify-self:center}
+.bx h2{font-size:34px}.bx p{max-width:58ch;margin:10px 0}#bexe{min-height:58px;font-size:19px;padding-inline:28px;margin:8px 0;background:linear-gradient(#e4182a,#bd0c18);border-color:#f0404d}.bx svg{width:100%;max-width:300px;justify-self:center}
 @media(max-width:700px){.bx{grid-template-columns:1fr}.bx svg{display:none}}
 #imp{display:none}
 @media print{body{background:#fff!important;color:#000}body>*:not(#imp){display:none!important}#imp{display:block;padding:8mm;font-size:12pt}
@@ -203,11 +203,10 @@ nav button{flex:1 1 auto;padding-inline:5px;font-size:17px;white-space:nowrap}na
 <button id="mbaixar" style="margin-top:18px" hidden>Baixar planilha com tudo</button>
 </section>
 <section id="vbaixar" hidden><div class="bx"><div><h2>Baixar para Windows</h2>
-<p>Instale a Manutenção Legião Games no computador. Ela ganha um ícone, abre em janela própria e está sempre na versão mais nova.</p>
-<button class="p" id="binst" hidden>Instalar no Windows</button>
-<div id="bman"><p><b>Pelo Edge:</b> clique nos três pontinhos, depois em <b>Aplicativos</b> e em <b>Instalar este site como um aplicativo</b>.</p>
-<p><b>Pelo Chrome:</b> clique nos três pontinhos, depois em <b>Transmitir, salvar e compartilhar</b> e em <b>Instalar página como app</b>.</p>
-<p class="mu">Em outro navegador, abra este site pelo Edge, que já vem no Windows. Se o programa já estiver instalado, procure por Manutenção no menu Iniciar.</p></div></div>
+<p>Baixe, abra o arquivo e clique em Instalar. O programa ganha um ícone na área de trabalho e está sempre na versão mais nova.</p>
+<a class="btn" id="bexe" href="Instalar-Manutencao-Legiao-Games.exe" download>Baixar programa (.exe)</a>
+<p class="mu">Se o Windows mostrar “O Windows protegeu o computador”, é porque o programa é novo e não tem certificado pago. Clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>. Só faça isso com o arquivo baixado aqui.</p>
+<div id="bnav"><p><b>Prefere sem esse aviso?</b> Instale direto pelo navegador:</p><button id="binst">Instalar pelo navegador</button></div></div>
 <svg viewBox="0 0 300 220" aria-hidden="true" fill="none" stroke-linejoin="round"><rect x="14" y="14" width="272" height="164" rx="9" fill="#0a0a0b" stroke="#f7f7f8" stroke-width="4"/><path d="M14 23a9 9 0 019-9h254a9 9 0 019 9v17H14z" fill="#d50f1c"/><path d="M30 58h72v34H30zM114 58h72v34h-72zM198 58h72v34h-72z" fill="#242428"/><path d="M30 58h72v7H30zM114 58h72v7h-72zM198 58h72v7h-72z" fill="#d50f1c"/><path d="M150 100v44m-20-19l20 20 20-20M118 160h64" stroke="#f7f7f8" stroke-width="8" stroke-linecap="round"/><path d="M128 178h44l6 26h-56z" fill="#36363c"/><path d="M98 206h104" stroke="#f7f7f8" stroke-width="5" stroke-linecap="round"/></svg></div></section>
 <section id="vconta" hidden><div class="big"><div><h2 id="cnome"></h2><p class="mu" id="cmail"></p><button id="sair">Sair da conta</button></div>
 <form id="fsen" novalidate><h2>Trocar senha</h2><label>Senha nova<input id="c-senha" type="password" autocomplete="new-password"></label><p class="er" id="csr" role="alert"></p><button>Salvar senha nova</button></form></div>
@@ -425,7 +424,7 @@ const pintaMod=()=>$('lmod').replaceChildren(...modelos.map(linha));
 // Aba Baixar: só no Windows e só quando ainda não está aberto como programa
 const noWin=/Windows NT/.test(navigator.userAgent),comoApp=()=>matchMedia('(display-mode: standalone)').matches;
 let convite=null;
-function pintaBaixar(){$('tbaixar').hidden=!noWin||comoApp();$('binst').hidden=!convite;$('bman').hidden=!!convite}
+function pintaBaixar(){$('tbaixar').hidden=!noWin||comoApp();$('bnav').hidden=!convite}
 if(noWin){addEventListener('beforeinstallprompt',e=>{e.preventDefault();convite=e;pintaBaixar()});
   addEventListener('appinstalled',()=>{convite=null;pintaBaixar();toast('Instalado! Procure por Manutenção no menu Iniciar.')});
   $('binst').onclick=async()=>{const c=convite;if(!c)return;convite=null;try{c.prompt();await c.userChoice}catch(e){}pintaBaixar()}}
