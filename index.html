@@ -46,6 +46,7 @@ nav button[aria-pressed=true]{color:#fff;background:linear-gradient(#0000,rgba(2
 .abas button{flex:1;border:0;border-radius:0;background:none;min-height:56px;font:600 19px var(--hd);color:var(--mu)}
 .abas button[aria-pressed=true]{background:var(--red);color:#fff}
 .abas button:focus-visible{outline-offset:-4px;outline-color:#fff}
+#goo{width:100%;min-height:52px;font-size:17px;background:#fff;color:#111;border-color:#fff}#goo:hover{background:#ddd}.ou{display:flex;align-items:center;gap:12px;color:var(--mu);font-size:14px;margin-top:14px!important}.ou::before,.ou::after{content:"";flex:1;border-top:1px solid var(--bd)}
 .lk{background:none;border:0;color:var(--mu);text-decoration:underline;font-weight:400}
 #login .ver{display:flex;align-items:center;gap:10px;font-weight:400;min-height:32px}.ver input{width:20px;min-height:20px;height:20px;margin:0;accent-color:var(--red)}
 #np:not(:empty){background:#fff;color:#111;border-radius:4px;padding:0 8px;font-size:16px;line-height:24px}
@@ -170,6 +171,7 @@ nav button{flex:1 1 auto;padding-inline:5px;font-size:17px;white-space:nowrap}na
 <section id="login" hidden>
 <form id="flog" class="cx" novalidate><div class="abas" role="group" aria-label="Entrar ou criar conta"><button type="button" data-m="entrar" aria-pressed="true">Entrar</button><button type="button" data-m="criar" aria-pressed="false">Criar conta</button></div>
 <h2 id="lt">Entrar</h2><p class="mu" id="lexp"></p>
+<div id="lgoo" hidden><button type="button" id="goo">Continuar com o Google</button><p class="ou">ou com e-mail e senha</p></div>
 <label id="lcn" hidden>Seu nome<input id="l-nome" maxlength="60" autocomplete="name"></label>
 <label>E-mail<input id="l-email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
 <label>Senha<input id="l-senha" type="password" autocomplete="current-password"></label>
@@ -443,7 +445,15 @@ async function nuvem(){
     removeItem:k=>{tenta(()=>localStorage.removeItem(k));tenta(()=>sessionStorage.removeItem(k))}};
   const poeEmail=()=>{$('l-lem').checked=lem();if(!$('l-email').value)$('l-email').value=(lem()&&tenta(()=>localStorage.getItem('email')))||''};
   poeEmail();
+  const volta=new URLSearchParams(location.hash.slice(1)),falhou=volta.get('error_code')||volta.get('error');
+  if(falhou)history.replaceState(null,'',location.pathname);
   const sb=supabase.createClient(url,chave,{auth:{storage:guarda}}),TB='manutencoes';
+  // O botão do Google só aparece depois que ele for ligado no Supabase
+  fetch(url+'/auth/v1/settings',{headers:{apikey:chave}}).then(x=>x.json()).then(x=>{$('lgoo').hidden=!x.external?.google}).catch(()=>{});
+  $('goo').onclick=async()=>{const l=$('l-lem').checked;tenta(()=>localStorage.setItem('lembrar',l?'1':'0'));$('goo').disabled=true;
+    const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});
+    if(error){$('goo').disabled=false;$('ler').textContent='Não consegui abrir o Google. Tente de novo.'}};
+  addEventListener('pageshow',()=>$('goo').disabled=false);
   const ok=r=>{if(r.error)throw r.error;return r.data};
   const poe=(id,d)=>{itens=itens.filter(x=>x.id!==id);if(d)itens.push({...d,id});pinta()};
   const LE={invalid_credentials:'E-mail ou senha errados.',email_not_confirmed:'Esta conta ainda não foi confirmada. Abra o link que chegou no e-mail, ou desligue “Confirm email” no Supabase.',user_already_exists:'Este e-mail já tem conta. Use “Entrar”.',email_exists:'Este e-mail já tem conta. Use “Entrar”.',signup_disabled:'O cadastro de novas contas está desligado no Supabase.',weak_password:'Senha fraca. Use pelo menos 8 caracteres, misturando letras e números.',email_address_invalid:'E-mail inválido.',validation_failed:'E-mail inválido.',same_password:'A senha nova precisa ser diferente da atual.',email_address_not_authorized:'O Supabase não envia e-mail para este endereço. Desligue “Confirm email” no painel dele.',over_email_send_rate_limit:'O limite de e-mails por hora acabou. Espere 1 hora e tente de novo.'};
@@ -511,7 +521,8 @@ async function nuvem(){
   sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(()=>{trocando=true;if(eu){tab='conta';pinta()}$('csr').textContent='Escreva a sua senha nova.'});if(ev==='SIGNED_OUT'&&quem)setTimeout(()=>quem&&saiu('Sua sessão acabou. Entre de novo.'))});
   addEventListener('visibilitychange',()=>{if(!document.hidden&&eu)confere()});addEventListener('online',()=>eu&&confere());
   const{data}=await sb.auth.getSession();$('lbt').disabled=false;
-  if(data.session)await entrou(data.session.user);else $($('l-email').value?'l-senha':'l-email').focus()}
+  if(data.session)await entrou(data.session.user);else{$($('l-email').value?'l-senha':'l-email').focus();
+    if(falhou)$('ler').textContent=falhou==='otp_expired'?'Este link já foi usado ou venceu. Peça outro em “Esqueci a senha”.':falhou==='access_denied'?'A entrada foi cancelada.':'Não deu para entrar por esse link. Tente de novo.'}}
 function baixa(){
   const cel=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'},s=x=>x.saida||{};
   const C=[['Entrada',x=>x.n],['Data da entrada',x=>dia(x.t)],['Produto',x=>x.desc],['Serial',x=>x.serial],['Cliente',x=>x.cliente],['WhatsApp',x=>x.fone],['Defeito',x=>x.defeito],['Vai ser feito',x=>x.servico],['Acessórios',x=>x.acess],['Orçamento',x=>brl(x.orc)],['Prazo',x=>dIso(x.prazo)],['Observação',x=>x.obs],['Situação',x=>x.saida?'Saiu':ST[x.st]],['Data da saída',x=>x.saida?dia(x.saida.t):''],['Resultado',x=>s(x).res],['O que foi feito',x=>s(x).feito],['Valor',x=>x.saida?brl(x.saida.val):''],['Peças',x=>x.saida?brl(x.saida.pec):''],['Pagamento',x=>PG[s(x).pg]],['Garantia (dias)',x=>s(x).gar],['Registrado por',x=>x.por]];
